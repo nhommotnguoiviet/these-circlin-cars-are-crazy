@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://drsux7k0sa4gc"]
 
 [ext_resource type="Script" uid="uid://bdn4glbnb2brd" path="res://scripts/loop_path.gd" id="1_b7k3s"]
-[ext_resource type="PackedScene" uid="uid://nb05l280wwia" path="res://scenes/game/car.tscn" id="2_c1r0f"]
 [ext_resource type="Texture2D" uid="uid://c673eaafogb42" path="res://assets/images/road-loop.png" id="3_tgh16"]
 
 [sub_resource type="Curve2D" id="Curve2D_fr2ra"]
@@ -20,32 +19,3 @@ script = ExtResource("1_b7k3s")
 position = Vector2(9.094947e-13, -3.9755276e-20)
 rotation = -1.5707964
 texture = ExtResource("3_tgh16")
-
-[node name="Car" parent="." unique_id=587872296 instance=ExtResource("2_c1r0f")]
-z_index = 1
-position = Vector2(0, 240)
-rotation = 3.1415927
-
-[node name="Car2" parent="." unique_id=1001783460 instance=ExtResource("2_c1r0f")]
-z_index = 1
-position = Vector2(-200.95053, 131.27238)
-rotation = -2.1503844
-progress = 238.13997
-
-[node name="Car3" parent="." unique_id=657022184 instance=ExtResource("2_c1r0f")]
-z_index = 1
-position = Vector2(-235.59253, -46.019886)
-rotation = -1.3789898
-progress = 423.34317
-
-[node name="Car4" parent="." unique_id=305189994 instance=ExtResource("2_c1r0f")]
-z_index = 1
-position = Vector2(114.18259, -211.15105)
-rotation = 0.4965997
-progress = 873.0793
-
-[node name="Car5" parent="." unique_id=1009761534 instance=ExtResource("2_c1r0f")]
-z_index = 1
-position = Vector2(200.86775, -131.39879)
-rotation = 0.99057937
-progress = 992.07385
