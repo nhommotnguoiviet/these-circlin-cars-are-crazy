@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dq620fk21idvb"]
+
+[ext_resource type="Texture2D" uid="uid://c12o7s2pcegb4" path="res://assets/images/road-straight.png" id="1_0t0ki"]
+
+[sub_resource type="Curve2D" id="Curve2D_6apug"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 6.7315536e-06, 154, 0, 0, 0, 0, 0, -186)
+}
+point_count = 2
+
+[node name="StraightPath" type="Path2D" unique_id=1491714213]
+z_index = 1
+rotation = 1.5707964
+curve = SubResource("Curve2D_6apug")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1288085833]
+rotation = 1.5707964
+texture = ExtResource("1_0t0ki")

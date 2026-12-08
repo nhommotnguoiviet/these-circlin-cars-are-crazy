@@ -3,9 +3,10 @@
 [ext_resource type="PackedScene" uid="uid://drsux7k0sa4gc" path="res://scenes/game/loop_path.tscn" id="1_llaio"]
 [ext_resource type="Script" uid="uid://c83t54q6vdly6" path="res://scripts/main.gd" id="1_yd8kv"]
 [ext_resource type="Texture2D" uid="uid://b1yg8xaceqylw" path="res://assets/images/knob.png" id="2_oekm8"]
+[ext_resource type="PackedScene" uid="uid://nb05l280wwia" path="res://scenes/game/car.tscn" id="4_5v64u"]
 [ext_resource type="Texture2D" uid="uid://csfbmic2r6tdy" path="res://assets/images/knob-background.png" id="4_uaf1y"]
-[ext_resource type="Texture2D" uid="uid://c12o7s2pcegb4" path="res://assets/images/road-straight.png" id="5_iba00"]
 [ext_resource type="PackedScene" uid="uid://bi8827dacn4m5" path="res://scenes/ui/ingame_hud.tscn" id="6_j7lav"]
+[ext_resource type="PackedScene" uid="uid://dq620fk21idvb" path="res://scenes/game/straight_path.tscn" id="7_5v64u"]
 [ext_resource type="PackedScene" uid="uid://barfah2swji66" path="res://scenes/ui/bg_parallax.tscn" id="7_g38uy"]
 
 [node name="Main" type="Node2D" unique_id=302954605]
@@ -15,6 +16,25 @@ script = ExtResource("1_yd8kv")
 
 [node name="LoopPath" parent="." unique_id=1491714213 instance=ExtResource("1_llaio")]
 
+[node name="LeftPath" parent="." unique_id=310784965 instance=ExtResource("7_5v64u")]
+position = Vector2(-454, 0)
+
+[node name="Car2" parent="LeftPath" unique_id=587872296 instance=ExtResource("4_5v64u")]
+position = Vector2(7.917836e-07, -146.00829)
+rotation = -1.5707964
+progress = 300.0
+
+[node name="Car3" parent="LeftPath" unique_id=225623732 instance=ExtResource("4_5v64u")]
+position = Vector2(6.7315536e-06, 154)
+rotation = -1.5707964
+
+[node name="Car4" parent="LeftPath" unique_id=654159993 instance=ExtResource("4_5v64u")]
+position = Vector2(6.7315536e-06, 154)
+rotation = -1.5707964
+
+[node name="RightPath" parent="." unique_id=842968879 instance=ExtResource("7_5v64u")]
+position = Vector2(455, 0)
+
 [node name="Knob" type="Sprite2D" parent="." unique_id=728315355]
 z_index = 1
 rotation = -0.5235988
@@ -22,17 +42,6 @@ texture = ExtResource("2_oekm8")
 
 [node name="KnobBackground" type="Sprite2D" parent="." unique_id=519508257]
 texture = ExtResource("4_uaf1y")
-
-[node name="LeftRoad" type="Sprite2D" parent="." unique_id=117989887]
-z_index = 1
-position = Vector2(-455, 0)
-texture = ExtResource("5_iba00")
-
-[node name="RightRoad" type="Sprite2D" parent="." unique_id=955517296]
-z_index = 1
-position = Vector2(455, 0)
-rotation = -3.1415927
-texture = ExtResource("5_iba00")
 
 [node name="BGParallax" parent="." unique_id=1622822414 instance=ExtResource("7_g38uy")]
 visible = false

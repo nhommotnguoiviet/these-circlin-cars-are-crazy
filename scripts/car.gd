@@ -12,10 +12,9 @@ signal collided
 func _on_area_entered(hit: Area2D) -> void:
 	if scene_file_path != hit.get_parent().scene_file_path:
 		return
-	
-	if area.get_instance_id() < hit.get_instance_id():
+	if get_instance_id() < hit.get_parent().get_instance_id() and get_parent().name.begins_with("LoopPath") and hit.get_parent().get_parent().name.begins_with("LoopPath"):
 		collided.emit()
 
-func set_car_type(type: CarType, texture_path: String) -> void:
-	sprite.texture = load(texture_path)
-	car_type = type
+func set_car_type(data: Array) -> void:
+	car_type = data[0]
+	sprite.texture = load(data[1])

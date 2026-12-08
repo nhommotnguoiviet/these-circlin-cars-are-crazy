@@ -16,8 +16,9 @@ rotation = 1.5707964
 curve = SubResource("Curve2D_fr2ra")
 script = ExtResource("1_b7k3s")
 
-[node name="LoopSprite" type="Sprite2D" parent="." unique_id=876599738]
+[node name="Sprite" type="Sprite2D" parent="." unique_id=876599738]
 position = Vector2(9.094947e-13, -3.9755276e-20)
+rotation = -1.5707964
 texture = ExtResource("3_tgh16")
 
 [node name="Car" parent="." unique_id=587872296 instance=ExtResource("2_c1r0f")]
