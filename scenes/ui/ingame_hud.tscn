@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://bi8827dacn4m5"]
+
+[ext_resource type="FontFile" uid="uid://cw4nhju5uirn3" path="res://assets/fonts/SuperPencil.ttf" id="1_m2lcu"]
+
+[node name="IngameHUD" type="CanvasLayer" unique_id=1044773958]
+
+[node name="Timer" type="Label" parent="." unique_id=922892378]
+offset_left = 60.0
+offset_top = 40.0
+offset_right = 254.0
+offset_bottom = 155.0
+theme_override_colors/font_color = Color(0.9490196, 0.9411765, 0.8980392, 1)
+theme_override_colors/font_outline_color = Color(0.12941177, 0.12941177, 0.13725491, 1)
+theme_override_constants/outline_size = 32
+theme_override_fonts/font = ExtResource("1_m2lcu")
+theme_override_font_sizes/font_size = 128
+text = "1:11"
+
+[node name="Stage" type="Label" parent="." unique_id=775912471]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -235.0
+offset_top = 40.0
+offset_right = -60.0
+offset_bottom = 155.0
+grow_horizontal = 0
+theme_override_colors/font_color = Color(0.9490196, 0.9411765, 0.8980392, 1)
+theme_override_colors/font_outline_color = Color(0.12941177, 0.12941177, 0.13725491, 1)
+theme_override_constants/outline_size = 32
+theme_override_fonts/font = ExtResource("1_m2lcu")
+theme_override_font_sizes/font_size = 128
+text = "1/4"

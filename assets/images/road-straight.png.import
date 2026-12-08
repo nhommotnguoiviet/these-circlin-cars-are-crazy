@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ihwse31kca4s"
-path="res://.godot/imported/DHmJAl.png-afb0514e4cacddc6a233601af210df95.ctex"
+uid="uid://c12o7s2pcegb4"
+path="res://.godot/imported/road-straight.png-355732fea4ba02c24f61f1cdd78dfed6.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/DHmJAl.png"
-dest_files=["res://.godot/imported/DHmJAl.png-afb0514e4cacddc6a233601af210df95.ctex"]
+source_file="res://assets/images/road-straight.png"
+dest_files=["res://.godot/imported/road-straight.png-355732fea4ba02c24f61f1cdd78dfed6.ctex"]
 
 [params]
 

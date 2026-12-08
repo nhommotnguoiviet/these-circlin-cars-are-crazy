@@ -3,14 +3,40 @@
 [ext_resource type="PackedScene" uid="uid://drsux7k0sa4gc" path="res://scenes/game/loop_path.tscn" id="1_llaio"]
 [ext_resource type="Script" uid="uid://c83t54q6vdly6" path="res://scripts/main.gd" id="1_yd8kv"]
 [ext_resource type="Texture2D" uid="uid://b1yg8xaceqylw" path="res://assets/images/knob.png" id="2_oekm8"]
+[ext_resource type="Texture2D" uid="uid://csfbmic2r6tdy" path="res://assets/images/knob-background.png" id="4_uaf1y"]
+[ext_resource type="Texture2D" uid="uid://c12o7s2pcegb4" path="res://assets/images/road-straight.png" id="5_iba00"]
+[ext_resource type="PackedScene" uid="uid://bi8827dacn4m5" path="res://scenes/ui/ingame_hud.tscn" id="6_j7lav"]
+[ext_resource type="PackedScene" uid="uid://barfah2swji66" path="res://scenes/ui/bg_parallax.tscn" id="7_g38uy"]
 
 [node name="Main" type="Node2D" unique_id=302954605]
 script = ExtResource("1_yd8kv")
 
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1155569460]
+
 [node name="LoopPath" parent="." unique_id=1491714213 instance=ExtResource("1_llaio")]
-position = Vector2(640, 360)
 
 [node name="Knob" type="Sprite2D" parent="." unique_id=728315355]
-position = Vector2(640, 360)
+z_index = 1
 rotation = -0.5235988
 texture = ExtResource("2_oekm8")
+
+[node name="KnobBackground" type="Sprite2D" parent="." unique_id=519508257]
+texture = ExtResource("4_uaf1y")
+
+[node name="LeftRoad" type="Sprite2D" parent="." unique_id=117989887]
+z_index = 1
+position = Vector2(-455, 0)
+texture = ExtResource("5_iba00")
+
+[node name="RightRoad" type="Sprite2D" parent="." unique_id=955517296]
+z_index = 1
+position = Vector2(455, 0)
+rotation = -3.1415927
+texture = ExtResource("5_iba00")
+
+[node name="BGParallax" parent="." unique_id=1622822414 instance=ExtResource("7_g38uy")]
+visible = false
+z_index = -1
+
+[node name="IngameHUD" parent="." unique_id=1044773958 instance=ExtResource("6_j7lav")]
+visible = false

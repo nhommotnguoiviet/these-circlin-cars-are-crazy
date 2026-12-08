@@ -25,16 +25,26 @@ z_index = 1
 position = Vector2(0, 240)
 rotation = 3.1415927
 
-[node name="Car2" parent="." unique_id=2136442723 instance=ExtResource("2_c1r0f")]
-position = Vector2(-0.00018362235, -239.99998)
-progress = 754.0847
+[node name="Car2" parent="." unique_id=1001783460 instance=ExtResource("2_c1r0f")]
+z_index = 1
+position = Vector2(-200.95053, 131.27238)
+rotation = -2.1503844
+progress = 238.13997
 
-[node name="Car3" parent="." unique_id=1028574015 instance=ExtResource("2_c1r0f")]
-position = Vector2(238.95078, 22.590836)
-rotation = 1.6638808
-progress = 1153.7496
+[node name="Car3" parent="." unique_id=657022184 instance=ExtResource("2_c1r0f")]
+z_index = 1
+position = Vector2(-235.59253, -46.019886)
+rotation = -1.3789898
+progress = 423.34317
 
-[node name="Car4" parent="." unique_id=1557856806 instance=ExtResource("2_c1r0f")]
-position = Vector2(-185.3149, -152.51906)
-rotation = -0.8816089
-progress = 542.33777
+[node name="Car4" parent="." unique_id=305189994 instance=ExtResource("2_c1r0f")]
+z_index = 1
+position = Vector2(114.18259, -211.15105)
+rotation = 0.4965997
+progress = 873.0793
+
+[node name="Car5" parent="." unique_id=1009761534 instance=ExtResource("2_c1r0f")]
+z_index = 1
+position = Vector2(200.86775, -131.39879)
+rotation = 0.99057937
+progress = 992.07385

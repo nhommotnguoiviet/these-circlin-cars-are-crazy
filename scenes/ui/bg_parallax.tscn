@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://barfah2swji66"]
+
+[ext_resource type="Texture2D" uid="uid://bay75awu0l3hs" path="res://assets/images/parallax-bg.png" id="1_kxb7u"]
+
+[node name="BGParallax" type="Parallax2D" unique_id=1622822414]
+repeat_size = Vector2(1280, 768)
+autoscroll = Vector2(40, 40)
+repeat_times = 3
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1363417445]
+texture = ExtResource("1_kxb7u")

@@ -3,13 +3,22 @@ extends Node2D
 const TILT_SMOOTHING := 5.0
 
 @onready var knob: Sprite2D
+@onready var ingame_hud: CanvasLayer = $IngameHUD
+@onready var bg_parallax: Parallax2D = $BGParallax
+@onready var loop_path: Path2D = $LoopPath
+
+var crashed: bool = false
 
 func _ready() -> void:
 	knob = $Knob
+	ingame_hud.visible = true
+	bg_parallax.visible = true
 
-func _input(event: InputEvent) -> void:
+func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("press"):
-		"Send car in if not crashed, if crashed, reset loop"
+		loop_path.move_speed += 1
+		if loop_path.move_speed > 11:
+			loop_path.move_speed = 1
 	if event.is_action_pressed("escape"):
 		"open pause screen"
 
