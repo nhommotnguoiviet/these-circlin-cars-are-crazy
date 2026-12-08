@@ -82,6 +82,8 @@ func _reposition_queued_cars() -> void:
 			index += 1
 
 func _on_car_collide(car_a, car_b) -> void:
+	if crashed: return
+	crashed = true
 	get_tree().reload_current_scene.call_deferred()
 
 func format_time(time_in_seconds: float) -> String:
