@@ -1,6 +1,7 @@
 extends Path2D
 
-@export var move_speed: float = 1
+@export var pixels_per_speed: float = 75.0
+var move_speed: float = 1.0
 
 var initial_cars: int = 0
 var current_cars: int = 0
@@ -14,7 +15,7 @@ func _process(delta: float) -> void:
 	var cars_counted := 0
 	for car in get_children():
 		if not car is PathFollow2D: continue
-		car.progress_ratio += move_speed / 10 * delta
+		car.progress += move_speed * delta * pixels_per_speed
 		cars_counted += 1
 	current_cars = cars_counted
 

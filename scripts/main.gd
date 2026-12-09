@@ -52,7 +52,7 @@ func _unhandled_input(event: InputEvent) -> void:
 				closest_car.progress_ratio = 0.0
 				loop_path.move_speed += 1
 				if loop_path.move_speed > 11:
-					loop_path.move_speed = 1
+					loop_path.move_speed = 11
 			
 			_reposition_queued_cars()
 			
@@ -72,6 +72,8 @@ func _update_knob(delta: float) -> void:
 	
 func _update_time(delta: float) -> void:
 	timer -= delta
+	if timer < 0.0:
+		timer = 0.0
 	timer_label.text = format_time(timer)
 
 func _reposition_queued_cars() -> void:
@@ -85,6 +87,10 @@ func _on_car_collide(car_a, car_b) -> void:
 	if crashed: return
 	crashed = true
 	get_tree().reload_current_scene.call_deferred()
+
+func _next_stage() -> void:
+	
+	pass
 
 func format_time(time_in_seconds: float) -> String:
 	var minutes: int = int(time_in_seconds / 60.0)
