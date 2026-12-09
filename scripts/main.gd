@@ -13,11 +13,18 @@ const TILT_SMOOTHING := 5.0
 @onready var left_path: Path2D = $LeftPath
 @onready var right_path: Path2D = $RightPath
 
+@onready var music: AudioStreamPlayer = $Music
+@onready var alarm_sfx: AudioStreamPlayer = $AlarmSFX
+@onready var crash_sfx: AudioStreamPlayer = $CrashSFX
+
+var finished = false
+
 var car_debounce := false
 var crashed := false
-var timer: float = 71.0
+var timer: float = duration
 
 func _ready() -> void:
+	timer = duration
 	knob = $Knob
 	ingame_hud.visible = true
 	bg_parallax.visible = true
@@ -34,6 +41,8 @@ func _ready() -> void:
 		car_clone.collided.connect(_on_car_collide)
 		if car_clone.has_method("set_car_type"):
 			car_clone.set_car_type(data)
+	music.play()
+	music.finished.connect(_finish_game)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("press"):
@@ -42,7 +51,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			
 			var closest_car: PathFollow2D = null
 			for car in left_path.get_children():
-				if not car is PathFollow2D: continue
+				if car.scene_file_path != "res://scenes/game/car.tscn": continue
 				if not closest_car:
 					closest_car = car
 				elif closest_car and car.progress_ratio > closest_car.progress_ratio:
@@ -64,6 +73,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func _process(delta: float) -> void:
 	_update_knob(delta)
 	_update_time(delta)
+	_check_finished_stage()
 
 func _update_knob(delta: float) -> void:
 	var speed: int = get_node("LoopPath").move_speed
@@ -74,7 +84,15 @@ func _update_time(delta: float) -> void:
 	timer -= delta
 	if timer < 0.0:
 		timer = 0.0
+		_finish_game()
 	timer_label.text = format_time(timer)
+
+func _check_finished_stage() -> void:
+	for car in loop_path.get_children():
+		if car.scene_file_path != "res://scenes/game/car.tscn": continue
+		if not car.car_type == 0: continue
+		if car.progress_ratio >= 0.5 and not crashed:
+			_next_stage()
 
 func _reposition_queued_cars() -> void:
 	var index := 0
@@ -86,11 +104,22 @@ func _reposition_queued_cars() -> void:
 func _on_car_collide(car_a, car_b) -> void:
 	if crashed: return
 	crashed = true
-	get_tree().reload_current_scene.call_deferred()
+	crash_sfx.play()
 
 func _next_stage() -> void:
+	for car in loop_path.get_children():
+		if car.scene_file_path != "res://scenes/game/car.tscn": continue
+		if not car.car_type == 0: continue
+		car.reparent(right_path)
+		car.progress_ratio = 0.0
+
+func _finish_game() -> void:
+	if not finished:
+		finished = true
+		music.stop()
+		alarm_sfx.play()
 	
-	pass
+	await  alarm_sfx.finished
 
 func format_time(time_in_seconds: float) -> String:
 	var minutes: int = int(time_in_seconds / 60.0)

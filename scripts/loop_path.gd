@@ -8,14 +8,15 @@ var current_cars: int = 0
 
 func _ready() -> void:
 	for car in get_children():
-		if not car is PathFollow2D: continue
+		if car.scene_file_path != "res://scenes/game/car.tscn": continue
 		initial_cars += 1
 
 func _process(delta: float) -> void:
 	var cars_counted := 0
 	for car in get_children():
-		if not car is PathFollow2D: continue
-		car.progress += move_speed * delta * pixels_per_speed
+		if car.scene_file_path != "res://scenes/game/car.tscn": continue
+		if not get_parent().crashed:
+			car.progress += move_speed * delta * pixels_per_speed
 		cars_counted += 1
 	current_cars = cars_counted
 
