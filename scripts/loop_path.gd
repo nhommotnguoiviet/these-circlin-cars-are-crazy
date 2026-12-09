@@ -15,8 +15,6 @@ func _process(delta: float) -> void:
 	var cars_counted := 0
 	for car in get_children():
 		if car.scene_file_path != "res://scenes/game/car.tscn": continue
-		if not get_parent().crashed:
-			car.progress += move_speed * delta * pixels_per_speed
 		cars_counted += 1
 	current_cars = cars_counted
 
