@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://uqe0th0v0s2" path="res://scenes/ui/settings.tscn" id="7_btxxm"]
 
 [node name="MainMenu" type="Control" unique_id=515845884]
+process_mode = 3
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

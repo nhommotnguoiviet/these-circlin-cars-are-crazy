@@ -1,0 +1,252 @@
+[gd_scene format=3 uid="uid://betmjpcm3xqdq"]
+
+[ext_resource type="Script" uid="uid://pw7ccnaktxt6" path="res://scripts/pause.gd" id="1_qgos8"]
+[ext_resource type="PackedScene" uid="uid://barfah2swji66" path="res://scenes/ui/bg_parallax.tscn" id="2_5834a"]
+[ext_resource type="FontFile" uid="uid://cw4nhju5uirn3" path="res://assets/fonts/SuperPencil.ttf" id="3_4x8ym"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h175o"]
+bg_color = Color(0.8980392, 0.80784315, 0.7058824, 1)
+border_width_left = 16
+border_width_top = 16
+border_width_right = 16
+border_width_bottom = 16
+border_color = Color(0.12941177, 0.12941177, 0.13725491, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ncfhn"]
+bg_color = Color(0.92941177, 0.78431374, 0.76862746, 1)
+border_width_left = 16
+border_width_top = 16
+border_width_right = 16
+border_width_bottom = 16
+border_color = Color(0.12941177, 0.12941177, 0.13725491, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ob3hf"]
+bg_color = Color(0.8980392, 0.80784315, 0.7058824, 1)
+border_width_left = 16
+border_width_top = 16
+border_width_right = 16
+border_width_bottom = 16
+border_color = Color(0.12941177, 0.12941177, 0.13725491, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4xk3x"]
+bg_color = Color(0.8980392, 0.80784315, 0.7058824, 1)
+border_width_left = 16
+border_width_top = 16
+border_width_right = 16
+border_width_bottom = 16
+border_color = Color(0.12941177, 0.12941177, 0.13725491, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[sub_resource type="ImageTexture" id="ImageTexture_ptynm"]
+
+[sub_resource type="ImageTexture" id="ImageTexture_ncfhn"]
+
+[sub_resource type="ImageTexture" id="ImageTexture_ob3hf"]
+
+[sub_resource type="ImageTexture" id="ImageTexture_4xk3x"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jw8st"]
+bg_color = Color(0.39215687, 0.3882353, 0.39607844, 1)
+border_width_left = 140
+border_width_top = 15
+border_width_right = 10
+border_width_bottom = 15
+border_color = Color(0.12941177, 0.12941177, 0.13725491, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+expand_margin_left = 140.0
+expand_margin_top = 15.0
+expand_margin_right = 10.0
+expand_margin_bottom = 15.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d4m38"]
+bg_color = Color(0.3372549, 0.48235294, 0.4745098, 1)
+border_color = Color(0.3137255, 0.16470589, 0.27058825, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mn4ci"]
+bg_color = Color(0.29411766, 0.5019608, 0.7921569, 1)
+border_color = Color(0.5294118, 0.7294118, 0.77254903, 1)
+
+[node name="Pause" type="Control" unique_id=838193398]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_qgos8")
+
+[node name="BGParallax" parent="." unique_id=1622822414 instance=ExtResource("2_5834a")]
+visible = false
+
+[node name="ResumeButton" type="Button" parent="." unique_id=506981427]
+process_mode = 3
+z_index = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -320.0
+offset_top = 172.5
+offset_right = 320.0
+offset_bottom = 319.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.12941177, 0.12941177, 0.13725491, 1)
+theme_override_colors/font_focus_color = Color(0.12941177, 0.12941177, 0.13725491, 1)
+theme_override_colors/font_pressed_color = Color(0.12941177, 0.12941177, 0.13725491, 1)
+theme_override_colors/font_hover_color = Color(0.12941177, 0.12941177, 0.13725491, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.12941177, 0.12941177, 0.13725491, 1)
+theme_override_colors/font_outline_color = Color(0.12941177, 0.12941177, 0.13725491, 1)
+theme_override_fonts/font = ExtResource("3_4x8ym")
+theme_override_font_sizes/font_size = 128
+theme_override_styles/normal = SubResource("StyleBoxFlat_h175o")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ncfhn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ncfhn")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_ob3hf")
+theme_override_styles/focus = SubResource("StyleBoxFlat_4xk3x")
+text = "Resume"
+
+[node name="MasterVolume" type="HSlider" parent="." unique_id=1757789040]
+z_index = 1
+layout_mode = 0
+offset_left = 390.0
+offset_top = 282.0
+offset_right = 1030.0
+offset_bottom = 322.0
+theme_override_icons/grabber = SubResource("ImageTexture_ptynm")
+theme_override_icons/grabber_highlight = SubResource("ImageTexture_ncfhn")
+theme_override_icons/grabber_disabled = SubResource("ImageTexture_ob3hf")
+theme_override_icons/tick = SubResource("ImageTexture_4xk3x")
+theme_override_styles/slider = SubResource("StyleBoxFlat_jw8st")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_d4m38")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_mn4ci")
+
+[node name="Label" type="Label" parent="MasterVolume" unique_id=510690693]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -134.0
+offset_top = -37.0
+offset_right = -645.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.9490196, 0.9411765, 0.8980392, 1)
+theme_override_fonts/font = ExtResource("3_4x8ym")
+theme_override_font_sizes/font_size = 36
+text = "Master"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SFXVolume" type="HSlider" parent="." unique_id=1400275400]
+z_index = 1
+layout_mode = 0
+offset_left = 390.0
+offset_top = 362.0
+offset_right = 1030.0
+offset_bottom = 402.0
+theme_override_icons/grabber = SubResource("ImageTexture_ptynm")
+theme_override_icons/grabber_highlight = SubResource("ImageTexture_ncfhn")
+theme_override_icons/grabber_disabled = SubResource("ImageTexture_ob3hf")
+theme_override_icons/tick = SubResource("ImageTexture_4xk3x")
+theme_override_styles/slider = SubResource("StyleBoxFlat_jw8st")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_d4m38")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_mn4ci")
+
+[node name="Label" type="Label" parent="SFXVolume" unique_id=1935073119]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -100.0
+offset_top = -37.0
+offset_right = -681.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.9490196, 0.9411765, 0.8980392, 1)
+theme_override_fonts/font = ExtResource("3_4x8ym")
+theme_override_font_sizes/font_size = 36
+text = "SFX"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MusicVolume" type="HSlider" parent="." unique_id=62648292]
+z_index = 1
+layout_mode = 0
+offset_left = 390.0
+offset_top = 442.0
+offset_right = 1030.0
+offset_bottom = 482.0
+theme_override_icons/grabber = SubResource("ImageTexture_ptynm")
+theme_override_icons/grabber_highlight = SubResource("ImageTexture_ncfhn")
+theme_override_icons/grabber_disabled = SubResource("ImageTexture_ob3hf")
+theme_override_icons/tick = SubResource("ImageTexture_4xk3x")
+theme_override_styles/slider = SubResource("StyleBoxFlat_jw8st")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_d4m38")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_mn4ci")
+
+[node name="Label" type="Label" parent="MusicVolume" unique_id=831848613]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -118.0
+offset_top = -37.0
+offset_right = -656.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.9490196, 0.9411765, 0.8980392, 1)
+theme_override_fonts/font = ExtResource("3_4x8ym")
+theme_override_font_sizes/font_size = 36
+text = "Music"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PauseLabel" type="Label" parent="." unique_id=801652196]
+z_index = 1
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -336.0
+offset_top = 64.0
+offset_right = 336.0
+offset_bottom = 207.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.9490196, 0.9411765, 0.8980392, 1)
+theme_override_colors/font_outline_color = Color(0.12941177, 0.12941177, 0.13725491, 1)
+theme_override_constants/outline_size = 32
+theme_override_fonts/font = ExtResource("3_4x8ym")
+theme_override_font_sizes/font_size = 160
+text = "Paused"
+horizontal_alignment = 1
+
+[connection signal="pressed" from="ResumeButton" to="." method="_on_back_button_pressed"]

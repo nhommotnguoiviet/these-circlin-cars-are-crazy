@@ -33,7 +33,6 @@ func _ready() -> void:
 	bg_parallax.visible = true
 	_load_stage()
 	music.play()
-	music.finished.connect(_finish_game)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("press"):
@@ -93,10 +92,11 @@ func _update_knob(delta: float) -> void:
 	knob.rotation = lerp(knob.rotation, target_tilt, 1.0 - exp(-TILT_SMOOTHING * delta))
 	
 func _update_ui(delta: float) -> void:
-	timer -= delta
-	if timer < 0.0:
-		timer = 0.0
-		_finish_game()
+	if not crashed:
+		timer -= delta
+		if timer < 0.0:
+			timer = 0.0
+			_finish_game()
 	timer_label.text = format_time(timer)
 	
 	stage_label.text = str(current_stage + 1) + "/4"
@@ -119,6 +119,8 @@ func _on_car_collide(car_a, car_b) -> void:
 	if crashed: return
 	crashed = true
 	crash_sfx.play()
+	await crash_sfx.finished
+	get_tree().change_scene_to_file("res://scenes/ui/main_menu.tscn")
 
 func _next_stage() -> void:
 	for car in stages[current_stage].get_node("LoopPath").get_children():

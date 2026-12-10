@@ -22,7 +22,7 @@ func _ready() -> void:
 	)
 
 func _process(_delta: float) -> void:
-	if select_next_exit:
+	if select_next_exit and car.get_parent() == loop_path:
 		if car.progress_ratio > 0.99 or car.progress_ratio < 0.01:
 			car.reparent(left_path)
 			car.progress = 0.0

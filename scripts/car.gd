@@ -1,6 +1,6 @@
 extends PathFollow2D
 
-enum CarType { PLAYER, NORMAL, POLICE }
+enum CarType { PLAYER, NORMAL }
 
 signal collided(car_a: Node, car_b: Node)
 signal end_of_road()

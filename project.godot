@@ -22,6 +22,7 @@ buses/default_bus_layout="uid://bst70yi0hdcmw"
 [autoload]
 
 Stages="*uid://b5clsmts04uwu"
+MenuMusic="*uid://bd2s6mi5b8x7r"
 
 [display]
 

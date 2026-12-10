@@ -98,6 +98,7 @@ script = ExtResource("1_7pacj")
 visible = false
 
 [node name="BackButton" type="Button" parent="." unique_id=506981427]
+process_mode = 3
 z_index = 1
 layout_mode = 1
 anchors_preset = 8
@@ -245,5 +246,6 @@ theme_override_constants/outline_size = 32
 theme_override_fonts/font = ExtResource("3_h175o")
 theme_override_font_sizes/font_size = 160
 text = "Settings"
+horizontal_alignment = 1
 
 [connection signal="pressed" from="BackButton" to="." method="_on_back_button_pressed"]

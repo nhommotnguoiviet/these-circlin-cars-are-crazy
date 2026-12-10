@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://dq620fk21idvb" path="res://scenes/game/straight_path.tscn" id="7_5v64u"]
 [ext_resource type="PackedScene" uid="uid://barfah2swji66" path="res://scenes/ui/bg_parallax.tscn" id="7_g38uy"]
 [ext_resource type="AudioStream" uid="uid://dtiow840chcd7" path="res://assets/sounds/music/game-music.mp3" id="8_5v64u"]
+[ext_resource type="PackedScene" uid="uid://betmjpcm3xqdq" path="res://scenes/ui/pause.tscn" id="8_valbs"]
 [ext_resource type="AudioStream" uid="uid://ck5dcergyd3qc" path="res://assets/sounds/sfx/alarm.mp3" id="9_8aysu"]
 [ext_resource type="AudioStream" uid="uid://cjfrgx4obrrki" path="res://assets/sounds/sfx/crash.mp3" id="10_mkoeh"]
 
@@ -105,6 +106,11 @@ z_index = -1
 repeat_times = 7
 
 [node name="IngameHUD" parent="." unique_id=1044773958 instance=ExtResource("6_j7lav")]
+visible = false
+
+[node name="Menus" type="CanvasLayer" parent="." unique_id=1816561437]
+
+[node name="Pause" parent="Menus" unique_id=838193398 instance=ExtResource("8_valbs")]
 visible = false
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=2045932788]
