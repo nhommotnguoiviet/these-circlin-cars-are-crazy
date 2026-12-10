@@ -7,18 +7,17 @@ const TILT_SMOOTHING := 5.0
 
 @export var duration: float = 71.0
 
-@onready var knob: Sprite2D
+@onready var camera: Camera2D = $Camera
 @onready var ingame_hud: CanvasLayer = $IngameHUD
 @onready var timer_label: Label = $IngameHUD/Timer
 @onready var stage_label: Label = $IngameHUD/Stage
 @onready var bg_parallax: Parallax2D = $BGParallax
-@onready var loop_path: Path2D = $LoopPath
-@onready var left_path: Path2D = $LeftPath
-@onready var right_path: Path2D = $RightPath
-
 @onready var music: AudioStreamPlayer = $Music
 @onready var alarm_sfx: AudioStreamPlayer = $AlarmSFX
 @onready var crash_sfx: AudioStreamPlayer = $CrashSFX
+
+@onready var stages := [$Stage1, $Stage2, $Stage3, $Stage4]
+@onready var stage_data := [Stages.stage_1, Stages.stage_2, Stages.stage_3, Stages.stage_4]
 
 var finished = false
 
@@ -26,14 +25,13 @@ var car_debounce := false
 var crashed := false
 var timer: float = duration
 
-var current_stage = 1
+var current_stage = 0
 
 func _ready() -> void:
 	timer = duration
-	knob = $Knob
 	ingame_hud.visible = true
 	bg_parallax.visible = true
-	_load_stage(Stages.stage_1)
+	_load_stage()
 	music.play()
 	music.finished.connect(_finish_game)
 
@@ -43,7 +41,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			car_debounce = true
 			
 			var closest_car: PathFollow2D = null
-			for car in left_path.get_children():
+			var loop_path = stages[current_stage].get_node("LoopPath")
+			
+			for car in stages[current_stage].get_node("LeftPath").get_children():
 				if car.scene_file_path != "res://scenes/game/car.tscn": continue
 				if not closest_car:
 					closest_car = car
@@ -68,24 +68,29 @@ func _process(delta: float) -> void:
 	_update_ui(delta)
 	_check_finished_stage()
 
-func _load_stage(stage_data: Dictionary) -> void:
-	for data in stage_data.queued_cars:
+func _load_stage() -> void:
+	if current_stage >= stage_data.size():
+		return
+	stages[current_stage - 1].queue_free()
+	for data in stage_data[current_stage].queued_cars:
 		var car_clone := CAR.instantiate()
-		left_path.add_child(car_clone)
+		stages[current_stage].get_node("LeftPath").add_child(car_clone)
 		car_clone.collided.connect(_on_car_collide)
 		if car_clone.has_method("set_car_type"):
 			car_clone.set_car_type(data)
 	_reposition_queued_cars()
-	for data in stage_data.starting_cars:
+	for data in stage_data[current_stage].starting_cars:
 		var car_clone := CAR.instantiate()
-		loop_path.add_child(car_clone)
+		stages[current_stage].get_node("LoopPath").add_child(car_clone)
 		car_clone.collided.connect(_on_car_collide)
 		if car_clone.has_method("set_car_type"):
 			car_clone.set_car_type(data)
+	camera.global_position = stages[current_stage].get_node("Knob").global_position
 
 func _update_knob(delta: float) -> void:
-	var speed: int = get_node("LoopPath").move_speed
+	var speed: int = stages[current_stage].get_node("LoopPath").move_speed
 	var target_tilt := deg_to_rad(-30.0 + 30.0 * (speed - 1.0))
+	var knob = stages[current_stage].get_node("Knob")
 	knob.rotation = lerp(knob.rotation, target_tilt, 1.0 - exp(-TILT_SMOOTHING * delta))
 	
 func _update_ui(delta: float) -> void:
@@ -95,10 +100,10 @@ func _update_ui(delta: float) -> void:
 		_finish_game()
 	timer_label.text = format_time(timer)
 	
-	stage_label.text = str(current_stage) + "/4"
+	stage_label.text = str(current_stage + 1) + "/4"
 
 func _check_finished_stage() -> void:
-	for car in loop_path.get_children():
+	for car in stages[current_stage].get_node("LoopPath").get_children():
 		if car.scene_file_path != "res://scenes/game/car.tscn": continue
 		if not car.car_type == 0: continue
 		if car.progress_ratio >= 0.5 and not crashed:
@@ -106,7 +111,7 @@ func _check_finished_stage() -> void:
 
 func _reposition_queued_cars() -> void:
 	var index := 0
-	for child in left_path.get_children():
+	for child in stages[current_stage].get_node("LeftPath").get_children():
 		if child is PathFollow2D:
 			child.progress = maxf(0.0, 300.0 - 72.0 * index)
 			index += 1
@@ -117,15 +122,15 @@ func _on_car_collide(car_a, car_b) -> void:
 	crash_sfx.play()
 
 func _next_stage() -> void:
-	current_stage += 1
-	
-	for car in loop_path.get_children():
+	for car in stages[current_stage].get_node("LoopPath").get_children():
 		if car.scene_file_path != "res://scenes/game/car.tscn": continue
 		if not car.car_type == 0: continue
-		car.reparent(right_path)
+		car.reparent(stages[current_stage].get_node("RightPath"))
 		car.progress_ratio = 0.0
-		car.end_of_road.connect(func(road_node):
-			pass
+		car.end_of_road.connect(func():
+			current_stage += 1
+			car.active = false
+			_load_stage()
 		)
 
 func _finish_game() -> void:

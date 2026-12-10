@@ -1,0 +1,119 @@
+[gd_scene format=3 uid="uid://dn2480ywoclyh"]
+
+[ext_resource type="PackedScene" uid="uid://drsux7k0sa4gc" path="res://scenes/game/loop_path.tscn" id="1_llaio"]
+[ext_resource type="Script" uid="uid://c83t54q6vdly6" path="res://scripts/main.gd" id="1_yd8kv"]
+[ext_resource type="Texture2D" uid="uid://b1yg8xaceqylw" path="res://assets/images/knob.png" id="2_oekm8"]
+[ext_resource type="Texture2D" uid="uid://csfbmic2r6tdy" path="res://assets/images/knob-background.png" id="4_uaf1y"]
+[ext_resource type="PackedScene" uid="uid://bi8827dacn4m5" path="res://scenes/ui/ingame_hud.tscn" id="6_j7lav"]
+[ext_resource type="PackedScene" uid="uid://dq620fk21idvb" path="res://scenes/game/straight_path.tscn" id="7_5v64u"]
+[ext_resource type="PackedScene" uid="uid://barfah2swji66" path="res://scenes/ui/bg_parallax.tscn" id="7_g38uy"]
+[ext_resource type="AudioStream" uid="uid://dtiow840chcd7" path="res://assets/sounds/music/game-music.mp3" id="8_5v64u"]
+[ext_resource type="AudioStream" uid="uid://ck5dcergyd3qc" path="res://assets/sounds/sfx/alarm.mp3" id="9_8aysu"]
+[ext_resource type="AudioStream" uid="uid://cjfrgx4obrrki" path="res://assets/sounds/sfx/crash.mp3" id="10_mkoeh"]
+
+[node name="Main" type="Node2D" unique_id=302954605]
+script = ExtResource("1_yd8kv")
+
+[node name="Stage1" type="Node" parent="." unique_id=247980545]
+
+[node name="LoopPath" parent="Stage1" unique_id=1491714213 instance=ExtResource("1_llaio")]
+
+[node name="LeftPath" parent="Stage1" unique_id=310784965 instance=ExtResource("7_5v64u")]
+position = Vector2(-454, 0)
+
+[node name="RightPath" parent="Stage1" unique_id=842968879 instance=ExtResource("7_5v64u")]
+position = Vector2(455, 0)
+
+[node name="Knob" type="Sprite2D" parent="Stage1" unique_id=728315355]
+z_index = 1
+rotation = -0.5235988
+texture = ExtResource("2_oekm8")
+
+[node name="KnobBackground" type="Sprite2D" parent="Stage1" unique_id=519508257]
+texture = ExtResource("4_uaf1y")
+
+[node name="Stage2" type="Node" parent="." unique_id=1170787627]
+
+[node name="LoopPath" parent="Stage2" unique_id=485914898 instance=ExtResource("1_llaio")]
+position = Vector2(1280, 1.5258789e-05)
+
+[node name="LeftPath" parent="Stage2" unique_id=72740665 instance=ExtResource("7_5v64u")]
+position = Vector2(826, 1.5258789e-05)
+
+[node name="RightPath" parent="Stage2" unique_id=821530380 instance=ExtResource("7_5v64u")]
+position = Vector2(1735, 1.5258789e-05)
+
+[node name="Knob" type="Sprite2D" parent="Stage2" unique_id=627549353]
+z_index = 1
+position = Vector2(1280, 1.5258789e-05)
+rotation = -0.5235988
+texture = ExtResource("2_oekm8")
+
+[node name="KnobBackground" type="Sprite2D" parent="Stage2" unique_id=1802464957]
+position = Vector2(1280, 1.5258789e-05)
+texture = ExtResource("4_uaf1y")
+
+[node name="Stage3" type="Node" parent="." unique_id=1901700930]
+
+[node name="LoopPath" parent="Stage3" unique_id=748534462 instance=ExtResource("1_llaio")]
+position = Vector2(2560, 1.5258789e-05)
+
+[node name="LeftPath" parent="Stage3" unique_id=378316902 instance=ExtResource("7_5v64u")]
+position = Vector2(2106, 1.5258789e-05)
+
+[node name="RightPath" parent="Stage3" unique_id=1622135049 instance=ExtResource("7_5v64u")]
+position = Vector2(3015, 1.5258789e-05)
+
+[node name="Knob" type="Sprite2D" parent="Stage3" unique_id=181426268]
+z_index = 1
+position = Vector2(2560, 1.5258789e-05)
+rotation = -0.5235988
+texture = ExtResource("2_oekm8")
+
+[node name="KnobBackground" type="Sprite2D" parent="Stage3" unique_id=275453402]
+position = Vector2(2560, 1.5258789e-05)
+texture = ExtResource("4_uaf1y")
+
+[node name="Stage4" type="Node" parent="." unique_id=1494180143]
+
+[node name="LoopPath" parent="Stage4" unique_id=379835149 instance=ExtResource("1_llaio")]
+position = Vector2(3840, 1.5258789e-05)
+
+[node name="LeftPath" parent="Stage4" unique_id=941595932 instance=ExtResource("7_5v64u")]
+position = Vector2(3386, 1.5258789e-05)
+
+[node name="RightPath" parent="Stage4" unique_id=608641672 instance=ExtResource("7_5v64u")]
+position = Vector2(4295, 1.5258789e-05)
+
+[node name="Knob" type="Sprite2D" parent="Stage4" unique_id=1807554167]
+z_index = 1
+position = Vector2(3840, 1.5258789e-05)
+rotation = -0.5235988
+texture = ExtResource("2_oekm8")
+
+[node name="KnobBackground" type="Sprite2D" parent="Stage4" unique_id=854935161]
+position = Vector2(3840, 1.5258789e-05)
+texture = ExtResource("4_uaf1y")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1155569460]
+position_smoothing_enabled = true
+
+[node name="BGParallax" parent="." unique_id=1622822414 instance=ExtResource("7_g38uy")]
+visible = false
+z_index = -1
+repeat_times = 7
+
+[node name="IngameHUD" parent="." unique_id=1044773958 instance=ExtResource("6_j7lav")]
+visible = false
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=2045932788]
+stream = ExtResource("8_5v64u")
+bus = &"Music"
+
+[node name="AlarmSFX" type="AudioStreamPlayer" parent="." unique_id=1062599995]
+stream = ExtResource("9_8aysu")
+bus = &"SFX"
+
+[node name="CrashSFX" type="AudioStreamPlayer" parent="." unique_id=1436863406]
+stream = ExtResource("10_mkoeh")
+bus = &"SFX"

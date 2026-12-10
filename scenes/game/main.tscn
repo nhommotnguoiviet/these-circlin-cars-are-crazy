@@ -14,25 +14,93 @@
 [node name="Main" type="Node2D" unique_id=302954605]
 script = ExtResource("1_yd8kv")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1155569460]
+[node name="Stage1" type="Node" parent="." unique_id=247980545]
 
-[node name="LoopPath" parent="." unique_id=1491714213 instance=ExtResource("1_llaio")]
+[node name="LoopPath" parent="Stage1" unique_id=1491714213 instance=ExtResource("1_llaio")]
 
-[node name="LeftPath" parent="." unique_id=310784965 instance=ExtResource("7_5v64u")]
+[node name="LeftPath" parent="Stage1" unique_id=310784965 instance=ExtResource("7_5v64u")]
 position = Vector2(-454, 0)
 
-[node name="RightPath" parent="." unique_id=842968879 instance=ExtResource("7_5v64u")]
+[node name="RightPath" parent="Stage1" unique_id=842968879 instance=ExtResource("7_5v64u")]
 position = Vector2(455, 0)
 
-[node name="Knob" type="Sprite2D" parent="." unique_id=728315355]
+[node name="Knob" type="Sprite2D" parent="Stage1" unique_id=728315355]
 z_index = 1
 rotation = -0.5235988
 texture = ExtResource("2_oekm8")
 
-[node name="KnobBackground" type="Sprite2D" parent="." unique_id=519508257]
+[node name="KnobBackground" type="Sprite2D" parent="Stage1" unique_id=519508257]
 texture = ExtResource("4_uaf1y")
 
+[node name="Stage2" type="Node" parent="." unique_id=1170787627]
+
+[node name="LoopPath" parent="Stage2" unique_id=485914898 instance=ExtResource("1_llaio")]
+position = Vector2(1280, 1.5258789e-05)
+
+[node name="LeftPath" parent="Stage2" unique_id=72740665 instance=ExtResource("7_5v64u")]
+position = Vector2(826, 1.5258789e-05)
+
+[node name="RightPath" parent="Stage2" unique_id=821530380 instance=ExtResource("7_5v64u")]
+position = Vector2(1735, 1.5258789e-05)
+
+[node name="Knob" type="Sprite2D" parent="Stage2" unique_id=627549353]
+z_index = 1
+position = Vector2(1280, 1.5258789e-05)
+rotation = -0.5235988
+texture = ExtResource("2_oekm8")
+
+[node name="KnobBackground" type="Sprite2D" parent="Stage2" unique_id=1802464957]
+position = Vector2(1280, 1.5258789e-05)
+texture = ExtResource("4_uaf1y")
+
+[node name="Stage3" type="Node" parent="." unique_id=1901700930]
+
+[node name="LoopPath" parent="Stage3" unique_id=748534462 instance=ExtResource("1_llaio")]
+position = Vector2(2560, 1.5258789e-05)
+
+[node name="LeftPath" parent="Stage3" unique_id=378316902 instance=ExtResource("7_5v64u")]
+position = Vector2(2106, 1.5258789e-05)
+
+[node name="RightPath" parent="Stage3" unique_id=1622135049 instance=ExtResource("7_5v64u")]
+position = Vector2(3015, 1.5258789e-05)
+
+[node name="Knob" type="Sprite2D" parent="Stage3" unique_id=181426268]
+z_index = 1
+position = Vector2(2560, 1.5258789e-05)
+rotation = -0.5235988
+texture = ExtResource("2_oekm8")
+
+[node name="KnobBackground" type="Sprite2D" parent="Stage3" unique_id=275453402]
+position = Vector2(2560, 1.5258789e-05)
+texture = ExtResource("4_uaf1y")
+
+[node name="Stage4" type="Node" parent="." unique_id=1494180143]
+
+[node name="LoopPath" parent="Stage4" unique_id=379835149 instance=ExtResource("1_llaio")]
+position = Vector2(3840, 1.5258789e-05)
+
+[node name="LeftPath" parent="Stage4" unique_id=941595932 instance=ExtResource("7_5v64u")]
+position = Vector2(3386, 1.5258789e-05)
+
+[node name="RightPath" parent="Stage4" unique_id=608641672 instance=ExtResource("7_5v64u")]
+position = Vector2(4295, 1.5258789e-05)
+
+[node name="Knob" type="Sprite2D" parent="Stage4" unique_id=1807554167]
+z_index = 1
+position = Vector2(3840, 1.5258789e-05)
+rotation = -0.5235988
+texture = ExtResource("2_oekm8")
+
+[node name="KnobBackground" type="Sprite2D" parent="Stage4" unique_id=854935161]
+position = Vector2(3840, 1.5258789e-05)
+texture = ExtResource("4_uaf1y")
+
+[node name="Camera" type="Camera2D" parent="." unique_id=1155569460]
+position_smoothing_enabled = true
+position_smoothing_speed = 4.0
+
 [node name="BGParallax" parent="." unique_id=1622822414 instance=ExtResource("7_g38uy")]
+visible = false
 z_index = -1
 repeat_times = 7
 

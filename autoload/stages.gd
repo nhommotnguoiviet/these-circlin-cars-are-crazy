@@ -40,3 +40,45 @@ var stage_2 := {
 		[1, "res://assets/sprites/car-1.png", 0.75],
 	],
 }
+
+var stage_3 := {
+	"queued_cars": [
+		[1, "res://assets/sprites/car-2.png"],
+		[1, "res://assets/sprites/car-1.png"],
+		[1, "res://assets/sprites/car-2.png"],
+		[1, "res://assets/sprites/car-1.png"],
+		[1, "res://assets/sprites/car-2.png"],
+		[1, "res://assets/sprites/car-1.png"],
+		[1, "res://assets/sprites/car-2.png"],
+		[1, "res://assets/sprites/car-1.png"],
+		[1, "res://assets/sprites/car-1.png"],
+		[1, "res://assets/sprites/car-2.png"],
+		[0, "res://assets/sprites/car-3.png"],
+	],
+	"starting_cars": [
+		[1, "res://assets/sprites/car-1.png", 0],
+		[1, "res://assets/sprites/car-2.png", 0.5],
+		[1, "res://assets/sprites/car-1.png", 0.75],
+	],
+}
+
+var stage_4 := {
+	"queued_cars": [
+		[1, "res://assets/sprites/car-2.png"],
+		[1, "res://assets/sprites/car-1.png"],
+		[1, "res://assets/sprites/car-2.png"],
+		[1, "res://assets/sprites/car-1.png"],
+		[1, "res://assets/sprites/car-2.png"],
+		[1, "res://assets/sprites/car-1.png"],
+		[1, "res://assets/sprites/car-2.png"],
+		[1, "res://assets/sprites/car-1.png"],
+		[1, "res://assets/sprites/car-1.png"],
+		[1, "res://assets/sprites/car-2.png"],
+		[0, "res://assets/sprites/car-3.png"],
+	],
+	"starting_cars": [
+		[1, "res://assets/sprites/car-1.png", 0],
+		[1, "res://assets/sprites/car-2.png", 0.5],
+		[1, "res://assets/sprites/car-1.png", 0.75],
+	],
+}
