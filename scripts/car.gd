@@ -13,25 +13,39 @@ signal end_of_road()
 var active := true
 
 func _process(delta: float) -> void:
-	
 	if not active: return
-	var main := get_tree().current_scene
-	if main.crashed: return
-	var parent_name = get_parent().name
-	if parent_name.begins_with("LeftPath"): return
 	
-	var loop_path = main.stages[main.current_stage].get_node("LoopPath")
-	var increment_amount: float = loop_path.move_speed * loop_path.pixels_per_speed * delta
-	var max_progress = get_parent().curve.get_baked_length()
-	if parent_name.begins_with("RightPath"):
-		if increment_amount + progress > max_progress:
-			progress = max_progress
+	var main := get_tree().current_scene
+	if main.scene_file_path == "res://scenes/game/main.tscn":
+		if main.crashed: return
+		var parent_name = get_parent().name
+		if parent_name.begins_with("LeftPath"): return
+		
+		var loop_path = main.stages[main.current_stage].get_node("LoopPath")
+		var increment_amount: float = loop_path.move_speed * loop_path.pixels_per_speed * delta
+		var max_progress = get_parent().curve.get_baked_length()
+		if parent_name.begins_with("RightPath"):
+			if increment_amount + progress > max_progress:
+				progress = max_progress
+			else:
+				progress += increment_amount
+			if progress == max_progress and active:
+				end_of_road.emit()
 		else:
 			progress += increment_amount
-		if progress == max_progress and active:
-			end_of_road.emit()
 	else:
-		progress += increment_amount
+		var loop_path = $"../../LoopPath"
+		var increment_amount: float = loop_path.move_speed * loop_path.pixels_per_speed * delta
+		var max_progress = get_parent().curve.get_baked_length()
+		if not $"..".name.begins_with("LoopPath"):
+			if increment_amount + progress > max_progress:
+				progress = max_progress
+			else:
+				progress += increment_amount
+			if progress == max_progress and active:
+				end_of_road.emit()
+		else:
+			progress += increment_amount
 
 func _on_area_entered(hit: Area2D) -> void:
 	if scene_file_path != hit.get_parent().scene_file_path:

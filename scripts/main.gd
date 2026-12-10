@@ -37,7 +37,7 @@ func _ready() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("press"):
-		if not car_debounce:
+		if not car_debounce and not crashed:
 			car_debounce = true
 			
 			var closest_car: PathFollow2D = null
@@ -71,7 +71,6 @@ func _process(delta: float) -> void:
 func _load_stage() -> void:
 	if current_stage >= stage_data.size():
 		return
-	stages[current_stage - 1].queue_free()
 	for data in stage_data[current_stage].queued_cars:
 		var car_clone := CAR.instantiate()
 		stages[current_stage].get_node("LeftPath").add_child(car_clone)

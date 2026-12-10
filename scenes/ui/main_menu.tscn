@@ -1,6 +1,11 @@
 [gd_scene format=3 uid="uid://5cu54uo2ds4h"]
 
 [ext_resource type="Script" uid="uid://duflpq7bfix6u" path="res://scripts/main_menu.gd" id="1_sl1te"]
+[ext_resource type="PackedScene" uid="uid://drsux7k0sa4gc" path="res://scenes/game/loop_path.tscn" id="2_1g8jr"]
+[ext_resource type="PackedScene" uid="uid://dq620fk21idvb" path="res://scenes/game/straight_path.tscn" id="3_m1kxf"]
+[ext_resource type="PackedScene" uid="uid://nb05l280wwia" path="res://scenes/game/car.tscn" id="3_x2yvf"]
+[ext_resource type="PackedScene" uid="uid://barfah2swji66" path="res://scenes/ui/bg_parallax.tscn" id="5_x2yvf"]
+[ext_resource type="FontFile" uid="uid://cw4nhju5uirn3" path="res://assets/fonts/SuperPencil.ttf" id="6_uhagc"]
 
 [node name="MainMenu" type="Control" unique_id=515845884]
 layout_mode = 3
@@ -9,13 +14,48 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 script = ExtResource("1_sl1te")
 
-[node name="Button" type="Button" parent="." unique_id=82481444]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-text = "play"
+[node name="LoopPath" parent="." unique_id=1491714213 instance=ExtResource("2_1g8jr")]
+position = Vector2(640, 360)
+
+[node name="Car" parent="LoopPath" unique_id=587872296 instance=ExtResource("3_x2yvf")]
+position = Vector2(0, 240)
+rotation = 3.1415927
+
+[node name="LeftPath" parent="." unique_id=536189771 instance=ExtResource("3_m1kxf")]
+position = Vector2(185, 360)
+rotation = -1.5707964
+
+[node name="RightPath" parent="." unique_id=340631332 instance=ExtResource("3_m1kxf")]
+position = Vector2(1095, 360)
+
+[node name="BGParallax" parent="." unique_id=1622822414 instance=ExtResource("5_x2yvf")]
+visible = false
+
+[node name="SettingsLabel" type="Label" parent="." unique_id=1709575254]
+layout_mode = 0
+offset_left = 35.0
+offset_top = 251.0
+offset_right = 337.0
+offset_bottom = 316.0
+theme_override_colors/font_color = Color(0.9490196, 0.9411765, 0.8980392, 1)
+theme_override_colors/font_outline_color = Color(0.12941177, 0.12941177, 0.13725491, 1)
+theme_override_constants/outline_size = 16
+theme_override_fonts/font = ExtResource("6_uhagc")
+theme_override_font_sizes/font_size = 72
+text = "Settings"
+
+[node name="PlayLabel" type="Label" parent="." unique_id=1983030206]
+layout_mode = 0
+offset_left = 1087.0
+offset_top = 251.0
+offset_right = 1245.0
+offset_bottom = 316.0
+theme_override_colors/font_color = Color(0.9490196, 0.9411765, 0.8980392, 1)
+theme_override_colors/font_outline_color = Color(0.12941177, 0.12941177, 0.13725491, 1)
+theme_override_constants/outline_size = 16
+theme_override_fonts/font = ExtResource("6_uhagc")
+theme_override_font_sizes/font_size = 72
+text = "Play"
