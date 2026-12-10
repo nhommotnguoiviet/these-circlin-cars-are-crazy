@@ -26,7 +26,6 @@ func _process(delta: float) -> void:
 			progress += increment_amount
 		if progress == max_progress:
 			end_of_road.emit(get_parent())
-			print("yay")
 	else:
 		progress += increment_amount
 

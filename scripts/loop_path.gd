@@ -11,7 +11,7 @@ func _ready() -> void:
 		if car.scene_file_path != "res://scenes/game/car.tscn": continue
 		initial_cars += 1
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	var cars_counted := 0
 	for car in get_children():
 		if car.scene_file_path != "res://scenes/game/car.tscn": continue

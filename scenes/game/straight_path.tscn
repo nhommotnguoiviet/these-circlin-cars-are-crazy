@@ -14,5 +14,6 @@ rotation = 1.5707964
 curve = SubResource("Curve2D_6apug")
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=1288085833]
-rotation = 1.5707964
+position = Vector2(4.371139e-08, 1)
+rotation = -1.5707964
 texture = ExtResource("1_0t0ki")

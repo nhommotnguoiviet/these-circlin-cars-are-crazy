@@ -1,5 +1,7 @@
 extends Node2D
 
+const LOOP_PATH = preload("uid://drsux7k0sa4gc")
+const STRAIGHT_PATH = preload("uid://dq620fk21idvb")
 const CAR = preload("uid://nb05l280wwia")
 const TILT_SMOOTHING := 5.0
 
@@ -8,6 +10,7 @@ const TILT_SMOOTHING := 5.0
 @onready var knob: Sprite2D
 @onready var ingame_hud: CanvasLayer = $IngameHUD
 @onready var timer_label: Label = $IngameHUD/Timer
+@onready var stage_label: Label = $IngameHUD/Stage
 @onready var bg_parallax: Parallax2D = $BGParallax
 @onready var loop_path: Path2D = $LoopPath
 @onready var left_path: Path2D = $LeftPath
@@ -23,24 +26,14 @@ var car_debounce := false
 var crashed := false
 var timer: float = duration
 
+var current_stage = 1
+
 func _ready() -> void:
 	timer = duration
 	knob = $Knob
 	ingame_hud.visible = true
 	bg_parallax.visible = true
-	for data in Stages.stage_1.queued_cars:
-		var car_clone := CAR.instantiate()
-		left_path.add_child(car_clone)
-		car_clone.collided.connect(_on_car_collide)
-		if car_clone.has_method("set_car_type"):
-			car_clone.set_car_type(data)
-	_reposition_queued_cars()
-	for data in Stages.stage_1.starting_cars:
-		var car_clone := CAR.instantiate()
-		loop_path.add_child(car_clone)
-		car_clone.collided.connect(_on_car_collide)
-		if car_clone.has_method("set_car_type"):
-			car_clone.set_car_type(data)
+	_load_stage(Stages.stage_1)
 	music.play()
 	music.finished.connect(_finish_game)
 
@@ -72,20 +65,37 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _process(delta: float) -> void:
 	_update_knob(delta)
-	_update_time(delta)
+	_update_ui(delta)
 	_check_finished_stage()
+
+func _load_stage(stage_data: Dictionary) -> void:
+	for data in stage_data.queued_cars:
+		var car_clone := CAR.instantiate()
+		left_path.add_child(car_clone)
+		car_clone.collided.connect(_on_car_collide)
+		if car_clone.has_method("set_car_type"):
+			car_clone.set_car_type(data)
+	_reposition_queued_cars()
+	for data in stage_data.starting_cars:
+		var car_clone := CAR.instantiate()
+		loop_path.add_child(car_clone)
+		car_clone.collided.connect(_on_car_collide)
+		if car_clone.has_method("set_car_type"):
+			car_clone.set_car_type(data)
 
 func _update_knob(delta: float) -> void:
 	var speed: int = get_node("LoopPath").move_speed
 	var target_tilt := deg_to_rad(-30.0 + 30.0 * (speed - 1.0))
 	knob.rotation = lerp(knob.rotation, target_tilt, 1.0 - exp(-TILT_SMOOTHING * delta))
 	
-func _update_time(delta: float) -> void:
+func _update_ui(delta: float) -> void:
 	timer -= delta
 	if timer < 0.0:
 		timer = 0.0
 		_finish_game()
 	timer_label.text = format_time(timer)
+	
+	stage_label.text = str(current_stage) + "/4"
 
 func _check_finished_stage() -> void:
 	for car in loop_path.get_children():
@@ -107,11 +117,16 @@ func _on_car_collide(car_a, car_b) -> void:
 	crash_sfx.play()
 
 func _next_stage() -> void:
+	current_stage += 1
+	
 	for car in loop_path.get_children():
 		if car.scene_file_path != "res://scenes/game/car.tscn": continue
 		if not car.car_type == 0: continue
 		car.reparent(right_path)
 		car.progress_ratio = 0.0
+		car.end_of_road.connect(func(road_node):
+			pass
+		)
 
 func _finish_game() -> void:
 	if not finished:
