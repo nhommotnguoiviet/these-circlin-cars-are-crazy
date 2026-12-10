@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://nb05l280wwia" path="res://scenes/game/car.tscn" id="3_x2yvf"]
 [ext_resource type="PackedScene" uid="uid://barfah2swji66" path="res://scenes/ui/bg_parallax.tscn" id="5_x2yvf"]
 [ext_resource type="FontFile" uid="uid://cw4nhju5uirn3" path="res://assets/fonts/SuperPencil.ttf" id="6_uhagc"]
+[ext_resource type="PackedScene" uid="uid://uqe0th0v0s2" path="res://scenes/ui/settings.tscn" id="7_btxxm"]
 
 [node name="MainMenu" type="Control" unique_id=515845884]
 layout_mode = 3
@@ -59,3 +60,8 @@ theme_override_constants/outline_size = 16
 theme_override_fonts/font = ExtResource("6_uhagc")
 theme_override_font_sizes/font_size = 72
 text = "Play"
+
+[node name="Settings" parent="." unique_id=838193398 instance=ExtResource("7_btxxm")]
+visible = false
+z_index = 1
+layout_mode = 1

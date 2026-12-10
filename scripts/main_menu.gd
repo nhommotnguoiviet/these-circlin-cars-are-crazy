@@ -5,6 +5,7 @@ extends Control
 @onready var right_path: Path2D = $RightPath
 @onready var bg_parallax: Parallax2D = $BGParallax
 @onready var car: PathFollow2D = $LoopPath/Car
+@onready var settings: Control = $Settings
 
 var select_next_exit := false
 
@@ -12,14 +13,15 @@ func _ready() -> void:
 	loop_path.move_speed = 4.0
 	bg_parallax.visible = true
 	car.end_of_road.connect(func():
-		car.visible = false
 		if car.get_parent() == right_path:
 			get_tree().change_scene_to_file("res://scenes/game/main.tscn")
 		elif car.get_parent() == left_path:
-			"settings"
+			settings.visible = true
+			car.reparent(loop_path)
+			car.progress = 0.0
 	)
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if select_next_exit:
 		if car.progress_ratio > 0.99 or car.progress_ratio < 0.01:
 			car.reparent(left_path)
