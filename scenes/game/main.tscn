@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://b1yg8xaceqylw" path="res://assets/images/knob.png" id="2_oekm8"]
 [ext_resource type="Texture2D" uid="uid://csfbmic2r6tdy" path="res://assets/images/knob-background.png" id="4_uaf1y"]
 [ext_resource type="PackedScene" uid="uid://bi8827dacn4m5" path="res://scenes/ui/ingame_hud.tscn" id="6_j7lav"]
+[ext_resource type="PackedScene" uid="uid://d02n8krnh2irk" path="res://scenes/game/figure_8_path.tscn" id="6_mogw1"]
 [ext_resource type="PackedScene" uid="uid://dq620fk21idvb" path="res://scenes/game/straight_path.tscn" id="7_5v64u"]
 [ext_resource type="PackedScene" uid="uid://barfah2swji66" path="res://scenes/ui/bg_parallax.tscn" id="7_g38uy"]
 [ext_resource type="AudioStream" uid="uid://dtiow840chcd7" path="res://assets/sounds/music/game-music.mp3" id="8_5v64u"]
@@ -56,8 +57,8 @@ texture = ExtResource("4_uaf1y")
 
 [node name="Stage3" type="Node" parent="." unique_id=1901700930]
 
-[node name="LoopPath" parent="Stage3" unique_id=748534462 instance=ExtResource("1_llaio")]
-position = Vector2(2560, 1.5258789e-05)
+[node name="LoopPath" parent="Stage3" unique_id=648112388 instance=ExtResource("6_mogw1")]
+position = Vector2(2560, 0)
 
 [node name="LeftPath" parent="Stage3" unique_id=378316902 instance=ExtResource("7_5v64u")]
 position = Vector2(2106, 1.5258789e-05)

@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://d02n8krnh2irk"]
+
+[ext_resource type="Script" uid="uid://bdn4glbnb2brd" path="res://scripts/loop_path.gd" id="1_rhn2k"]
+
+[sub_resource type="Curve2D" id="Curve2D_rhn2k"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, -53.46, -240, 0, -47.08, 14.83, 47.08, -14.83, -160.51, -115.29, -26.11, -45.23, 0, 0, -36.92, -63.95, 0, 0, 26.11, 45.23, 36.92, 63.95, -47.08, 14.83, 47.08, -14.83, 160.51, 115.29, 0, 53.46, 0, -53.46, 240, 0, 47.08, 14.83, -47.08, -14.83, 160.51, -115.29, 26.11, -45.23, 0, 0, 36.92, -63.95, 0, 0, -26.11, 45.23, -36.92, 63.95, 47.08, 14.83, -47.08, -14.83, -160.51, 115.29, 0, 53.46, 0, 0, -240, 0)
+}
+point_count = 11
+
+[node name="LoopPath" type="Path2D" unique_id=1491714213]
+z_index = 1
+curve = SubResource("Curve2D_rhn2k")
+script = ExtResource("1_rhn2k")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=876599738]
+position = Vector2(9.094947e-13, -3.9755276e-20)
