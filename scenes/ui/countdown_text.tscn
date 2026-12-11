@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://dybwik7kdyjwa"]
+
+[ext_resource type="FontFile" uid="uid://c62mihjxjkdkd" path="res://assets/fonts/FridayNightFunkin-Regular.ttf" id="1_o6js7"]
+
+[node name="CountdownText" type="CanvasLayer" unique_id=960123545]
+
+[node name="Ready?" type="Label" parent="." unique_id=224428420]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -283.0
+offset_top = -82.5
+offset_right = 283.0
+offset_bottom = 82.5
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -0.08726646
+theme_override_colors/font_color = Color(0.7058824, 0.32156864, 0.32156864, 1)
+theme_override_constants/outline_size = 16
+theme_override_fonts/font = ExtResource("1_o6js7")
+theme_override_font_sizes/font_size = 128
+text = "READY?"
+
+[node name="Set!?" type="Label" parent="." unique_id=1197512652]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 0.034906585
+theme_override_colors/font_color = Color(0.92941177, 0.88235295, 0.61960787, 1)
+theme_override_constants/outline_size = 16
+theme_override_fonts/font = ExtResource("1_o6js7")
+theme_override_font_sizes/font_size = 128
+text = "SET!?"
+
+[node name="Go!" type="Label" parent="." unique_id=506315706]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -0.05235988
+theme_override_colors/font_color = Color(0.7607843, 0.827451, 0.40784314, 1)
+theme_override_constants/outline_size = 16
+theme_override_fonts/font = ExtResource("1_o6js7")
+theme_override_font_sizes/font_size = 128
+text = "GO!"

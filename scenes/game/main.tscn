@@ -11,6 +11,7 @@
 [ext_resource type="AudioStream" uid="uid://dtiow840chcd7" path="res://assets/sounds/music/game-music.mp3" id="8_5v64u"]
 [ext_resource type="PackedScene" uid="uid://betmjpcm3xqdq" path="res://scenes/ui/pause.tscn" id="8_valbs"]
 [ext_resource type="AudioStream" uid="uid://ck5dcergyd3qc" path="res://assets/sounds/sfx/alarm.mp3" id="9_8aysu"]
+[ext_resource type="PackedScene" uid="uid://dybwik7kdyjwa" path="res://scenes/ui/countdown_text.tscn" id="9_lkswk"]
 [ext_resource type="AudioStream" uid="uid://cjfrgx4obrrki" path="res://assets/sounds/sfx/crash.mp3" id="10_mkoeh"]
 [ext_resource type="AudioStream" uid="uid://b66x75mrab1cu" path="res://assets/sounds/sfx/ready set go.mp3" id="11_4c6dq"]
 
@@ -120,6 +121,8 @@ position_smoothing_speed = 4.0
 [node name="BGParallax" parent="." unique_id=1622822414 instance=ExtResource("7_g38uy")]
 visible = false
 
+[node name="CountdownText" parent="." unique_id=960123545 instance=ExtResource("9_lkswk")]
+
 [node name="IngameHUD" parent="." unique_id=1044773958 instance=ExtResource("6_j7lav")]
 visible = false
 
@@ -145,4 +148,4 @@ stream = ExtResource("10_mkoeh")
 bus = &"SFX"
 
 [node name="WaitTimer" type="Timer" parent="." unique_id=108229466]
-wait_time = 2.0
+one_shot = true

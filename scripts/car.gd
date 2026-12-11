@@ -24,6 +24,10 @@ func _process(delta: float) -> void:
 	if not active: return
 	
 	var main := get_tree().current_scene
+	
+	if main.scene_file_path == "res://scenes/game/main.tscn" and main.current_stage >= main.stages.size():
+		return
+	
 	if main.scene_file_path == "res://scenes/game/main.tscn":
 		if main.crashed: return
 		var parent_name = get_parent().name

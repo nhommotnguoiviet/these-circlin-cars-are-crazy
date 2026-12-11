@@ -17,6 +17,7 @@ const TILT_SMOOTHING := 5.0
 @onready var crash_sfx: AudioStreamPlayer = $CrashSFX
 @onready var countdown_sfx: AudioStreamPlayer = $CountdownSFX
 @onready var wait_timer: Timer = $WaitTimer
+@onready var countdown_text: CanvasLayer = $CountdownText
 
 @onready var stages := [$Stage1, $Stage2, $Stage3, $Stage4]
 @onready var stage_data := [Stages.stage_1, Stages.stage_2, Stages.stage_3, Stages.stage_4]
@@ -37,15 +38,31 @@ func _ready() -> void:
 	_load_stage()
 	
 	wait_timer.start()
-	
 	await wait_timer.timeout
 	
 	countdown_sfx.play()
 	
-	await countdown_sfx.finished
-	started = true
+	countdown_text.get_node("Ready?").visible = true
 	
+	wait_timer.start()
+	await wait_timer.timeout
+	
+	countdown_text.get_node("Ready?").visible = false
+	countdown_text.get_node("Set!?").visible = true
+	
+	wait_timer.start()
+	await wait_timer.timeout
+	
+	countdown_text.get_node("Set!?").visible = false
+	countdown_text.get_node("Go!").visible = true
+	
+	started = true
 	music.play()
+	
+	wait_timer.start()
+	await wait_timer.timeout
+	
+	countdown_text.get_node("Go!").visible = false
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not started:
@@ -104,6 +121,8 @@ func _load_stage() -> void:
 	camera.global_position = stages[current_stage].get_node("LoopPath").global_position
 
 func _update_knob(delta: float) -> void:
+	if current_stage >= stages.size():
+		return
 	var knob = stages[current_stage].get_node("Knob")
 	var speed: int = knob.get_parent().get_node("LoopPath").get_added_cars() + 1
 	if speed > 11:
@@ -114,7 +133,7 @@ func _update_knob(delta: float) -> void:
 		knob.get_parent().get_node("Knob2").rotation = knob.rotation
 	
 func _update_ui(delta: float) -> void:
-	if not crashed:
+	if not crashed and not finished:
 		timer -= delta
 		if timer < 0.0:
 			timer = 0.0
@@ -123,6 +142,8 @@ func _update_ui(delta: float) -> void:
 	stage_label.text = str(current_stage + 1) + "/4"
 
 func _check_finished_stage() -> void:
+	if current_stage >= stages.size():
+		return
 	for car in stages[current_stage].get_node("LoopPath").get_children():
 		if car.scene_file_path != "res://scenes/game/car.tscn": continue
 		if not car.CarType == 0: continue
@@ -130,6 +151,8 @@ func _check_finished_stage() -> void:
 			_next_stage()
 
 func _reposition_queued_cars() -> void:
+	if current_stage >= stages.size():
+		return
 	var index := 0
 	for child in stages[current_stage].get_node("LeftPath").get_children():
 		if child is PathFollow2D:
@@ -144,6 +167,9 @@ func _on_car_collide(car_a, car_b) -> void:
 	Transition.transition_to_scene("res://scenes/ui/main_menu.tscn", 1)
 
 func _next_stage() -> void:
+	if current_stage >= stages.size():
+		_finish_game()
+		return
 	for car in stages[current_stage].get_node("LoopPath").get_children():
 		if car.scene_file_path != "res://scenes/game/car.tscn": continue
 		if not car.CarType == 0: continue
@@ -151,6 +177,10 @@ func _next_stage() -> void:
 		car.progress_ratio = 0.0
 		car.end_of_road.connect(func():
 			current_stage += 1
+			if current_stage >= stages.size():
+				current_stage = stages.size() - 1
+				_finish_game()
+				return
 			car.active = false
 			_load_stage()
 		)
