@@ -22,9 +22,11 @@ func _ready() -> void:
 		if car.get_parent() == right_path:
 			Transition.transition_to_scene("res://scenes/game/main.tscn", 1)
 		elif car.get_parent() == left_path:
-			settings.visible = true
-			car.reparent(loop_path)
-			car.progress = 0.0
+			Transition.transition_with_lambda(func():
+				settings.visible = true
+				car.reparent(loop_path)
+				car.progress = 0.0
+			, 1)
 	)
 
 func _process(_delta: float) -> void:
@@ -53,3 +55,7 @@ func _process(_delta: float) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("press") and not settings.visible:
 		select_next_exit = not select_next_exit
+	if event.is_action_pressed("escape") and not settings.visible:
+		Transition.transition_with_lambda(func():
+			get_tree().quit()
+		, 1)

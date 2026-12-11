@@ -7,8 +7,8 @@ extends Control
 @onready var music_volume: HSlider = $MusicVolume
 
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("escape"):
-		visible = false
+	if event.is_action_pressed("escape") and visible:
+		_back_to_menu()
 
 func _ready() -> void:
 	bg_parallax.visible = true
@@ -17,7 +17,12 @@ func _ready() -> void:
 	_setup_slider(music_volume, "Music")
 
 func _on_back_button_pressed() -> void:
-	visible = false
+	_back_to_menu()
+
+func _back_to_menu() -> void:
+	Transition.transition_with_lambda(func():
+		visible = false
+	, 1)
 
 func _setup_slider(slider: HSlider, bus_name: String) -> void:
 	var bus := AudioServer.get_bus_index(bus_name)
