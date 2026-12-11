@@ -94,6 +94,7 @@ texture = ExtResource("4_uaf1y")
 
 [node name="LoopPath" parent="Stage4" unique_id=379835149 instance=ExtResource("1_llaio")]
 position = Vector2(3840, 1.5258789e-05)
+loop_type = 2
 
 [node name="LeftPath" parent="Stage4" unique_id=941595932 instance=ExtResource("7_5v64u")]
 position = Vector2(3386, 1.5258789e-05)
@@ -116,9 +117,6 @@ position_smoothing_enabled = true
 position_smoothing_speed = 4.0
 
 [node name="BGParallax" parent="." unique_id=1622822414 instance=ExtResource("7_g38uy")]
-visible = false
-z_index = -1
-repeat_times = 7
 
 [node name="IngameHUD" parent="." unique_id=1044773958 instance=ExtResource("6_j7lav")]
 visible = false
