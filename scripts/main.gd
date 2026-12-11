@@ -122,7 +122,7 @@ func _on_car_collide(car_a, car_b) -> void:
 	crashed = true
 	crash_sfx.play()
 	await crash_sfx.finished
-	get_tree().change_scene_to_file("res://scenes/ui/main_menu.tscn")
+	Transition.transition_to_scene("res://scenes/ui/main_menu.tscn", 1)
 
 func _next_stage() -> void:
 	for car in stages[current_stage].get_node("LoopPath").get_children():
