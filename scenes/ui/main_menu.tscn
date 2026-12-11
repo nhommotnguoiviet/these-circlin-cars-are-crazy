@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://barfah2swji66" path="res://scenes/ui/bg_parallax.tscn" id="5_x2yvf"]
 [ext_resource type="FontFile" uid="uid://cw4nhju5uirn3" path="res://assets/fonts/SuperPencil.ttf" id="6_uhagc"]
 [ext_resource type="PackedScene" uid="uid://uqe0th0v0s2" path="res://scenes/ui/settings.tscn" id="7_btxxm"]
+[ext_resource type="FontFile" uid="uid://pjm75hl7r0vq" path="res://assets/fonts/Smile.otf" id="8_wb0q5"]
 
 [node name="MainMenu" type="Control" unique_id=515845884]
 process_mode = 3
@@ -66,3 +67,26 @@ text = "Play"
 visible = false
 z_index = 1
 layout_mode = 1
+
+[node name="Title" type="Label" parent="." unique_id=442640018]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -183.0
+offset_top = -133.5
+offset_right = 195.0
+offset_bottom = 133.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.9490196, 0.9411765, 0.8980392, 1)
+theme_override_colors/font_outline_color = Color(0.12941177, 0.12941177, 0.13725491, 1)
+theme_override_constants/outline_size = 16
+theme_override_fonts/font = ExtResource("8_wb0q5")
+theme_override_font_sizes/font_size = 64
+text = "These Circlin' Cars Are Crazy!"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3

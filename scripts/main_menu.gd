@@ -6,8 +6,13 @@ extends Control
 @onready var bg_parallax: Parallax2D = $BGParallax
 @onready var car: PathFollow2D = $LoopPath/Car
 @onready var settings: Control = $Settings
+@onready var settings_label: Label = $SettingsLabel
+@onready var play_label: Label = $PlayLabel
 
 var select_next_exit := false
+
+var selected_colour := "d3a068"
+var unselected_colour := "f2f0e5"
 
 func _ready() -> void:
 	loop_path.move_speed = 4.0
@@ -31,7 +36,19 @@ func _process(_delta: float) -> void:
 			car.reparent(right_path)
 			car.progress = 0.0
 			select_next_exit = false
+	if select_next_exit and car.get_parent() == loop_path:
+		if car.progress_ratio > 0.01 and car.progress_ratio < 0.49:
+			play_label.add_theme_color_override("font_color", Color(selected_colour))
+		elif car.progress_ratio > 0.51 and car.progress_ratio < 0.99:
+			settings_label.add_theme_color_override("font_color", Color(selected_colour))
+	else:
+		play_label.add_theme_color_override("font_color", Color(unselected_colour))
+		settings_label.add_theme_color_override("font_color", Color(unselected_colour))
+	if car.get_parent() == left_path:
+		settings_label.add_theme_color_override("font_color", Color(selected_colour))
+	elif car.get_parent() == right_path:
+		play_label.add_theme_color_override("font_color", Color(selected_colour))
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("press") and not settings.visible:
-		select_next_exit = true
+		select_next_exit = not select_next_exit
