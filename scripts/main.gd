@@ -86,7 +86,7 @@ func _load_stage() -> void:
 	camera.global_position = stages[current_stage].get_node("LoopPath").global_position
 
 func _update_knob(delta: float) -> void:
-	var speed: int = stages[current_stage].get_node("LoopPath").move_speed
+	var speed: int = stages[current_stage].get_node("LoopPath").get_added_cars()
 	var target_tilt := deg_to_rad(-30.0 + 30.0 * (speed - 1.0))
 	var knob = stages[current_stage].get_node("Knob")
 	knob.rotation = lerp(knob.rotation, target_tilt, 1.0 - exp(-TILT_SMOOTHING * delta))
@@ -106,7 +106,7 @@ func _update_ui(delta: float) -> void:
 func _check_finished_stage() -> void:
 	for car in stages[current_stage].get_node("LoopPath").get_children():
 		if car.scene_file_path != "res://scenes/game/car.tscn": continue
-		if not car.car_type == 0: continue
+		if not car.CarType == 0: continue
 		if car.progress_ratio >= 0.5 and not crashed:
 			_next_stage()
 
@@ -127,7 +127,7 @@ func _on_car_collide(car_a, car_b) -> void:
 func _next_stage() -> void:
 	for car in stages[current_stage].get_node("LoopPath").get_children():
 		if car.scene_file_path != "res://scenes/game/car.tscn": continue
-		if not car.car_type == 0: continue
+		if not car.CarType == 0: continue
 		car.reparent(stages[current_stage].get_node("RightPath"))
 		car.progress_ratio = 0.0
 		car.end_of_road.connect(func():

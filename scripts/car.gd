@@ -1,16 +1,24 @@
 extends PathFollow2D
 
-enum CarType { PLAYER, NORMAL }
+@export_enum("Player", "Normal") var CarType: int
 
 signal collided(car_a: Node, car_b: Node)
 signal end_of_road()
-
-@export var car_type: CarType
 
 @onready var area: Area2D = $Area
 @onready var sprite: Sprite2D = $Sprite
 
 var active := true
+
+func _physics_process(delta: float) -> void:
+	for hit in area.get_overlapping_areas():
+		var hit_parent = hit.get_parent()
+		if scene_file_path != hit_parent.scene_file_path:
+			return
+		if not (hit_parent.progress < (progress + 128) and hit_parent.progress > (progress - 128)):
+			return
+		if get_instance_id() < hit_parent.get_instance_id() and get_parent().name.begins_with("LoopPath") and hit_parent.get_parent().name.begins_with("LoopPath"):
+			collided.emit(self, hit_parent)
 
 func _process(delta: float) -> void:
 	if not active: return
@@ -47,17 +55,8 @@ func _process(delta: float) -> void:
 		else:
 			progress += increment_amount
 
-func _on_area_entered(hit: Area2D) -> void:
-	var hit_parent = hit.get_parent()
-	if scene_file_path != hit_parent.scene_file_path:
-		return
-	if not (hit_parent.progress < (progress + 64) and hit_parent.progress > (progress - 64)):
-		return
-	if get_instance_id() < hit_parent.get_instance_id() and get_parent().name.begins_with("LoopPath") and hit_parent.get_parent().name.begins_with("LoopPath"):
-		collided.emit(self, hit_parent)
-
 func set_car_type(data: Array) -> void:
-	car_type = data[0]
+	CarType = data[0]
 	sprite.texture = load(data[1])
 	if data.size() > 2:
 		progress_ratio = data[2]
