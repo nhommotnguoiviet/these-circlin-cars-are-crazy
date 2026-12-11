@@ -83,15 +83,18 @@ func _load_stage() -> void:
 		car_clone.collided.connect(_on_car_collide)
 		if car_clone.has_method("set_car_type"):
 			car_clone.set_car_type(data)
+			stages[current_stage].get_node("LoopPath").initial_cars += 1
 	camera.global_position = stages[current_stage].get_node("LoopPath").global_position
 
 func _update_knob(delta: float) -> void:
-	var speed: int = stages[current_stage].get_node("LoopPath").get_added_cars()
-	var target_tilt := deg_to_rad(-30.0 + 30.0 * (speed - 1.0))
 	var knob = stages[current_stage].get_node("Knob")
+	var speed: int = knob.get_parent().get_node("LoopPath").get_added_cars() + 1
+	if speed > 11:
+		speed = 11
+	var target_tilt := deg_to_rad(-30.0 + 30.0 * (speed - 1.0))
 	knob.rotation = lerp(knob.rotation, target_tilt, 1.0 - exp(-TILT_SMOOTHING * delta))
-	if stages[current_stage].has_node("Knob2"):
-		stages[current_stage].get_node("Knob2").rotation = knob.rotation
+	if knob.get_parent().has_node("Knob2"):
+		knob.get_parent().get_node("Knob2").rotation = knob.rotation
 	
 func _update_ui(delta: float) -> void:
 	if not crashed:
@@ -100,7 +103,6 @@ func _update_ui(delta: float) -> void:
 			timer = 0.0
 			_finish_game()
 	timer_label.text = format_time(timer)
-	
 	stage_label.text = str(current_stage + 1) + "/4"
 
 func _check_finished_stage() -> void:

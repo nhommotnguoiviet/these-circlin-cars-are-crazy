@@ -26,4 +26,4 @@ func _process(_delta: float) -> void:
 	current_cars = cars_counted
 
 func get_added_cars() -> int:
-	return initial_cars - current_cars
+	return current_cars - initial_cars
