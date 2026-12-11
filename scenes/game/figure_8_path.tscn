@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://d02n8krnh2irk"]
 
 [ext_resource type="Script" uid="uid://bdn4glbnb2brd" path="res://scripts/loop_path.gd" id="1_rhn2k"]
+[ext_resource type="Texture2D" uid="uid://dvw6hk8qlev4a" path="res://assets/images/figure-8-road-loop.png" id="2_m77vr"]
+[ext_resource type="Texture2D" uid="uid://dhgdqydhubanr" path="res://assets/images/figure-8-cross.png" id="3_t7jne"]
 
 [sub_resource type="Curve2D" id="Curve2D_rhn2k"]
 _data = {
@@ -12,6 +14,14 @@ point_count = 11
 z_index = 1
 curve = SubResource("Curve2D_rhn2k")
 script = ExtResource("1_rhn2k")
+loop_type = 1
+pixels_per_speed = 60.0
 
 [node name="Sprite" type="Sprite2D" parent="." unique_id=876599738]
 position = Vector2(9.094947e-13, -3.9755276e-20)
+texture = ExtResource("2_m77vr")
+
+[node name="CrossSprite" type="Sprite2D" parent="." unique_id=64643036]
+z_index = 1
+position = Vector2(9.094947e-13, -3.9755276e-20)
+texture = ExtResource("3_t7jne")

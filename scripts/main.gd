@@ -83,13 +83,15 @@ func _load_stage() -> void:
 		car_clone.collided.connect(_on_car_collide)
 		if car_clone.has_method("set_car_type"):
 			car_clone.set_car_type(data)
-	camera.global_position = stages[current_stage].get_node("Knob").global_position
+	camera.global_position = stages[current_stage].get_node("LoopPath").global_position
 
 func _update_knob(delta: float) -> void:
 	var speed: int = stages[current_stage].get_node("LoopPath").move_speed
 	var target_tilt := deg_to_rad(-30.0 + 30.0 * (speed - 1.0))
 	var knob = stages[current_stage].get_node("Knob")
 	knob.rotation = lerp(knob.rotation, target_tilt, 1.0 - exp(-TILT_SMOOTHING * delta))
+	if stages[current_stage].has_node("Knob2"):
+		stages[current_stage].get_node("Knob2").rotation = knob.rotation
 	
 func _update_ui(delta: float) -> void:
 	if not crashed:

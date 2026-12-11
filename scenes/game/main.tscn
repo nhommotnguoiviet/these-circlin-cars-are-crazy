@@ -68,12 +68,26 @@ position = Vector2(3015, 1.5258789e-05)
 
 [node name="Knob" type="Sprite2D" parent="Stage3" unique_id=181426268]
 z_index = 1
-position = Vector2(2560, 1.5258789e-05)
+position = Vector2(2431.961, 0)
 rotation = -0.5235988
+scale = Vector2(0.45, 0.45)
 texture = ExtResource("2_oekm8")
 
 [node name="KnobBackground" type="Sprite2D" parent="Stage3" unique_id=275453402]
-position = Vector2(2560, 1.5258789e-05)
+position = Vector2(2431.961, 0)
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("4_uaf1y")
+
+[node name="Knob2" type="Sprite2D" parent="Stage3" unique_id=934340591]
+z_index = 1
+position = Vector2(2688.961, 0)
+rotation = -0.5235988
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("2_oekm8")
+
+[node name="KnobBackground2" type="Sprite2D" parent="Stage3" unique_id=586375891]
+position = Vector2(2688.961, 0)
+scale = Vector2(0.45, 0.45)
 texture = ExtResource("4_uaf1y")
 
 [node name="Stage4" type="Node" parent="." unique_id=1494180143]
