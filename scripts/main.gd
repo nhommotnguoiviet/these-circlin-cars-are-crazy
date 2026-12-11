@@ -15,10 +15,13 @@ const TILT_SMOOTHING := 5.0
 @onready var music: AudioStreamPlayer = $Music
 @onready var alarm_sfx: AudioStreamPlayer = $AlarmSFX
 @onready var crash_sfx: AudioStreamPlayer = $CrashSFX
+@onready var countdown_sfx: AudioStreamPlayer = $CountdownSFX
+@onready var wait_timer: Timer = $WaitTimer
 
 @onready var stages := [$Stage1, $Stage2, $Stage3, $Stage4]
 @onready var stage_data := [Stages.stage_1, Stages.stage_2, Stages.stage_3, Stages.stage_4]
 
+var started = false
 var finished = false
 
 var car_debounce := false
@@ -28,13 +31,25 @@ var timer: float = duration
 var current_stage = 0
 
 func _ready() -> void:
-	timer = duration
 	ingame_hud.visible = true
 	bg_parallax.visible = true
+	
 	_load_stage()
+	
+	wait_timer.start()
+	
+	await wait_timer.timeout
+	
+	countdown_sfx.play()
+	
+	await countdown_sfx.finished
+	started = true
+	
 	music.play()
 
 func _unhandled_input(event: InputEvent) -> void:
+	if not started:
+		return
 	if event.is_action_pressed("press"):
 		if not car_debounce and not crashed:
 			car_debounce = true
@@ -63,6 +78,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		"open pause screen"
 
 func _process(delta: float) -> void:
+	if not started:
+		return
 	_update_knob(delta)
 	_update_ui(delta)
 	_check_finished_stage()

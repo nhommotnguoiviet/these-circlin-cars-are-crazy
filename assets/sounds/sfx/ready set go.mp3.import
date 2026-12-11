@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://b66x75mrab1cu"
+path="res://.godot/imported/ready set go.mp3-a6998b4021ad7f94d2a690c3c48b458d.mp3str"
+
+[deps]
+
+source_file="res://assets/sounds/sfx/ready set go.mp3"
+dest_files=["res://.godot/imported/ready set go.mp3-a6998b4021ad7f94d2a690c3c48b458d.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

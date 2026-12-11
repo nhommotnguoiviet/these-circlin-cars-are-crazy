@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://betmjpcm3xqdq" path="res://scenes/ui/pause.tscn" id="8_valbs"]
 [ext_resource type="AudioStream" uid="uid://ck5dcergyd3qc" path="res://assets/sounds/sfx/alarm.mp3" id="9_8aysu"]
 [ext_resource type="AudioStream" uid="uid://cjfrgx4obrrki" path="res://assets/sounds/sfx/crash.mp3" id="10_mkoeh"]
+[ext_resource type="AudioStream" uid="uid://b66x75mrab1cu" path="res://assets/sounds/sfx/ready set go.mp3" id="11_4c6dq"]
 
 [node name="Main" type="Node2D" unique_id=302954605]
 script = ExtResource("1_yd8kv")
@@ -117,6 +118,7 @@ position_smoothing_enabled = true
 position_smoothing_speed = 4.0
 
 [node name="BGParallax" parent="." unique_id=1622822414 instance=ExtResource("7_g38uy")]
+visible = false
 
 [node name="IngameHUD" parent="." unique_id=1044773958 instance=ExtResource("6_j7lav")]
 visible = false
@@ -130,6 +132,10 @@ visible = false
 stream = ExtResource("8_5v64u")
 bus = &"Music"
 
+[node name="CountdownSFX" type="AudioStreamPlayer" parent="." unique_id=838199472]
+stream = ExtResource("11_4c6dq")
+bus = &"SFX"
+
 [node name="AlarmSFX" type="AudioStreamPlayer" parent="." unique_id=1062599995]
 stream = ExtResource("9_8aysu")
 bus = &"SFX"
@@ -137,3 +143,6 @@ bus = &"SFX"
 [node name="CrashSFX" type="AudioStreamPlayer" parent="." unique_id=1436863406]
 stream = ExtResource("10_mkoeh")
 bus = &"SFX"
+
+[node name="WaitTimer" type="Timer" parent="." unique_id=108229466]
+wait_time = 2.0
