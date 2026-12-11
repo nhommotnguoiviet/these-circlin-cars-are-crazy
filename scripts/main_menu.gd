@@ -8,6 +8,7 @@ extends Control
 @onready var settings: Control = $Settings
 @onready var settings_label: Label = $SettingsLabel
 @onready var play_label: Label = $PlayLabel
+@onready var title: Label = $Title
 
 var select_next_exit := false
 
@@ -19,7 +20,7 @@ func _ready() -> void:
 	bg_parallax.visible = true
 	car.end_of_road.connect(func():
 		if car.get_parent() == right_path:
-			get_tree().change_scene_to_file("res://scenes/game/main.tscn")
+			Transition.transition_to_scene("res://scenes/game/main.tscn", 1)
 		elif car.get_parent() == left_path:
 			settings.visible = true
 			car.reparent(loop_path)

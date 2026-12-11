@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://dve7n2pp54hqs"]
+
+[ext_resource type="Script" uid="uid://cnnt4xvmy5nxu" path="res://scripts/transition.gd" id="1_hrfrg"]
+[ext_resource type="Shader" uid="uid://5ndbwd4kpena" path="res://scripts/shaders/transition.gdshader" id="2_hrfrg"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hrfrg"]
+shader = ExtResource("2_hrfrg")
+shader_parameter/progress = 0.0
+shader_parameter/cover_color = Color(0, 0, 0, 1)
+shader_parameter/center = Vector2(0.5, 0.5)
+shader_parameter/softness = 0.0
+shader_parameter/aspect = 0.0
+
+[node name="Transition" type="CanvasLayer" unique_id=566428311]
+layer = 100
+script = ExtResource("1_hrfrg")
+
+[node name="Rect" type="ColorRect" parent="." unique_id=1958149073]
+material = SubResource("ShaderMaterial_hrfrg")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.12941177, 0.12941177, 0.13725491, 1)
