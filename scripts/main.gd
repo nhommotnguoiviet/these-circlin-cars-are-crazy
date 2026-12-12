@@ -6,6 +6,7 @@ const CAR = preload("uid://nb05l280wwia")
 const TILT_SMOOTHING := 5.0
 
 const FINISH_SCREEN = preload("uid://pyrfej13ws8k")
+const CRASHED_SCREEN = preload("uid://4jf3gcfqw3xr")
 
 const EXPLOSION_ANIMATION = preload("uid://bpcm8qysr6kv6")
 
@@ -165,8 +166,12 @@ func _reposition_queued_cars() -> void:
 	var index := 0
 	for child in stages[current_stage].get_node("LeftPath").get_children():
 		if child is PathFollow2D:
-			child.progress = maxf(0.0, 300.0 - 72.0 * index)
-			index += 1
+			if index > 4:
+				child.visible = false
+			else:
+				child.visible = true
+				child.progress = maxf(0.0, 300.0 - 72.0 * index)
+				index += 1
 
 func _on_car_collide(car_a, car_b) -> void:
 	car_a.add_child(EXPLOSION_ANIMATION.instantiate())
@@ -175,7 +180,9 @@ func _on_car_collide(car_a, car_b) -> void:
 	crashed = true
 	crash_sfx.play()
 	await crash_sfx.finished
-	Transition.transition_to_scene("res://scenes/ui/main_menu.tscn", 1)
+	Transition.transition_with_lambda(func():
+		add_child(CRASHED_SCREEN.instantiate())
+	, 1)
 
 func _next_stage() -> void:
 	if current_stage >= stages.size():

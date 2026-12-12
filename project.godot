@@ -13,7 +13,7 @@ config_version=5
 config/name="mfg-gambler's-jam"
 run/main_scene="uid://wsc5h3vubrn2"
 config/features=PackedStringArray("4.8", "GL Compatibility")
-config/icon="res://icon.svg"
+config/icon="uid://p0eewpn0j688"
 
 [audio]
 
