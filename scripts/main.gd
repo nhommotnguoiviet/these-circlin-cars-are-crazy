@@ -24,6 +24,7 @@ const EXPLOSION_ANIMATION = preload("uid://bpcm8qysr6kv6")
 @onready var countdown_sfx: AudioStreamPlayer = $CountdownSFX
 @onready var wait_timer: Timer = $WaitTimer
 @onready var countdown_text: CanvasLayer = $CountdownText
+@onready var dialogue: Control = $DialogueLayer/Dialogue
 
 @onready var stages := [$Stage1, $Stage2, $Stage3, $Stage4]
 @onready var stage_data := [Stages.stage_1, Stages.stage_2, Stages.stage_3, Stages.stage_4]
@@ -38,6 +39,8 @@ var timer: float = duration
 var current_stage = 0
 
 func _ready() -> void:
+	await dialogue.finished
+	dialogue.get_parent().queue_free()
 	ingame_hud.visible = true
 	bg_parallax.visible = true
 	

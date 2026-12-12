@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://dybwik7kdyjwa" path="res://scenes/ui/countdown_text.tscn" id="9_lkswk"]
 [ext_resource type="AudioStream" uid="uid://cjfrgx4obrrki" path="res://assets/sounds/sfx/crash.mp3" id="10_mkoeh"]
 [ext_resource type="AudioStream" uid="uid://b66x75mrab1cu" path="res://assets/sounds/sfx/ready set go.mp3" id="11_4c6dq"]
+[ext_resource type="PackedScene" uid="uid://bal0c34jmtw71" path="res://scenes/ui/dialogue.tscn" id="15_ckq83"]
 
 [node name="Main" type="Node2D" unique_id=302954605]
 script = ExtResource("1_yd8kv")
@@ -130,6 +131,10 @@ visible = false
 
 [node name="IngameHUD" parent="." unique_id=1044773958 instance=ExtResource("6_j7lav")]
 visible = false
+
+[node name="DialogueLayer" type="CanvasLayer" parent="." unique_id=936546462]
+
+[node name="Dialogue" parent="DialogueLayer" unique_id=1356397818 instance=ExtResource("15_ckq83")]
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=2045932788]
 stream = ExtResource("8_5v64u")

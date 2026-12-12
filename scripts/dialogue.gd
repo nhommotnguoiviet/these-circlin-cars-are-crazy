@@ -13,12 +13,15 @@ const END_MULTIPLIER: float = 9.0
 var typing_speed: float = 25
 
 func _ready() -> void:
-	pass
+	await start_dialogue("res://assets/sprites/lil-guy.png", "Lil' Guy", "I heard that there was a spot for the best cab driver in town...")
+	await start_dialogue("res://assets/sprites/lil-guy.png", "Lil' Guy", "Maybe, maybe I can compete?")
+	await start_dialogue("res://assets/sprites/lil-guy.png", "Lil' Guy", "Let's have a go, and get that fking job!")
+	finished.emit()
 
 func start_dialogue(image_path: String, name_text: String, body_text: String):
 	image.texture = load(image_path)
 	name_label.text = name_text
-	_display_text(body_text, body_label)
+	await _display_text(body_text, body_label)
 
 func _display_text(text: String, label: Label) -> void:
 	label.text = text
@@ -40,4 +43,3 @@ func _display_text(text: String, label: Label) -> void:
 
 	text_finished_delay.start()
 	await text_finished_delay.timeout
-	finished.emit()
