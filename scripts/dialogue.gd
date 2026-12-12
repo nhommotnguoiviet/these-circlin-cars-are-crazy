@@ -1,0 +1,43 @@
+extends Control
+
+signal finished
+
+@onready var body_label: Label = $Body
+@onready var text_finished_delay: Timer = $TextFinishedDelay
+@onready var image: Sprite2D = $PortraitFrame/Image
+@onready var name_label: Label = $Name
+
+const COMMA_MULTIPLIER: float = 3.0
+const END_MULTIPLIER: float = 9.0
+
+var typing_speed: float = 25
+
+func _ready() -> void:
+	pass
+
+func start_dialogue(image_path: String, name_text: String, body_text: String):
+	image.texture = load(image_path)
+	name_label.text = name_text
+	_display_text(body_text, body_label)
+
+func _display_text(text: String, label: Label) -> void:
+	label.text = text
+	label.visible_characters = 0
+	var base_delay: float = 1.0 / typing_speed
+	var total: int = label.get_total_character_count()
+
+	for i in total:
+		label.visible_characters = i + 1
+
+		var delay: float = base_delay
+		match text[i]:
+			",":
+				delay *= COMMA_MULTIPLIER
+			".", "?", "!":
+				delay *= END_MULTIPLIER
+
+		await get_tree().create_timer(delay).timeout
+
+	text_finished_delay.start()
+	await text_finished_delay.timeout
+	finished.emit()
