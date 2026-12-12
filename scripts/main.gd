@@ -179,6 +179,7 @@ func _on_car_collide(car_a, car_b) -> void:
 	car_b.add_child(EXPLOSION_ANIMATION.instantiate())
 	if crashed: return
 	crashed = true
+	music.stop()
 	crash_sfx.play()
 	await crash_sfx.finished
 	Transition.transition_with_lambda(func():
