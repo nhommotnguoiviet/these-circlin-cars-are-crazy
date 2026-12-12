@@ -7,6 +7,7 @@ const TILT_SMOOTHING := 5.0
 
 const FINISH_SCREEN = preload("uid://pyrfej13ws8k")
 const CRASHED_SCREEN = preload("uid://4jf3gcfqw3xr")
+const OUT_OF_TIME_SCREEN = preload("uid://nriubhgy6k17")
 
 const EXPLOSION_ANIMATION = preload("uid://bpcm8qysr6kv6")
 
@@ -206,20 +207,19 @@ func _next_stage() -> void:
 func _finish_game() -> void:
 	if finished:
 		return
-		
-	var clone := FINISH_SCREEN.instantiate()
 	
 	finished = true
 	music.stop()
 	if timer <= 0:
 		alarm_sfx.play()
 		await  alarm_sfx.finished
+		Transition.transition_with_lambda(func():
+			add_child(OUT_OF_TIME_SCREEN.instantiate())
+		, 1)
 	else:
-		add_child(clone)
-	
-	Transition.transition_with_lambda(func():
-		clone.visible = true
-	, 1)
+		Transition.transition_with_lambda(func():
+			add_child(FINISH_SCREEN.instantiate())
+		, 1)
 
 func format_time(time_in_seconds: float) -> String:
 	var minutes: int = int(time_in_seconds / 60.0)
