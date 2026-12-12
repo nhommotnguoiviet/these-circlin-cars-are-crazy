@@ -26,6 +26,9 @@ func _physics_process(_delta: float) -> void:
 			return
 		if not (hit_parent.progress < (progress + 128) and hit_parent.progress > (progress - 128)):
 			return
+		var main := get_tree().current_scene
+		if not main or main.crashed:
+			return
 		if get_instance_id() < hit_parent.get_instance_id() and get_parent().name.begins_with("LoopPath") and hit_parent.get_parent().name.begins_with("LoopPath"):
 			collided.emit(self, hit_parent)
 

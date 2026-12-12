@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://barfah2swji66" path="res://scenes/ui/bg_parallax.tscn" id="1_1lowg"]
 [ext_resource type="FontFile" uid="uid://pjm75hl7r0vq" path="res://assets/fonts/Smile.otf" id="2_4ryu4"]
+[ext_resource type="Texture2D" uid="uid://g07a8hvd36g0" path="res://assets/images/job-application.png" id="3_qrkvv"]
 
 [node name="CanvasLayer" type="CanvasLayer" unique_id=46966347]
 visible = false
@@ -31,3 +32,8 @@ theme_override_constants/outline_size = 12
 theme_override_fonts/font = ExtResource("2_4ryu4")
 theme_override_font_sizes/font_size = 128
 text = "you're hired."
+
+[node name="JobApplication" type="Sprite2D" parent="." unique_id=1977784953]
+position = Vector2(466, 462)
+rotation = 0.17453292
+texture = ExtResource("3_qrkvv")

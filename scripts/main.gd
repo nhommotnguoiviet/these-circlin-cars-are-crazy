@@ -7,6 +7,8 @@ const TILT_SMOOTHING := 5.0
 
 const FINISH_SCREEN = preload("uid://pyrfej13ws8k")
 
+const EXPLOSION_ANIMATION = preload("uid://bpcm8qysr6kv6")
+
 @export var duration: float = 71.0
 
 @onready var camera: Camera2D = $Camera
@@ -31,7 +33,7 @@ var car_debounce := false
 var crashed := false
 var timer: float = duration
 
-var current_stage = 3
+var current_stage = 0
 
 func _ready() -> void:
 	ingame_hud.visible = true
@@ -167,6 +169,8 @@ func _reposition_queued_cars() -> void:
 			index += 1
 
 func _on_car_collide(car_a, car_b) -> void:
+	car_a.add_child(EXPLOSION_ANIMATION.instantiate())
+	car_b.add_child(EXPLOSION_ANIMATION.instantiate())
 	if crashed: return
 	crashed = true
 	crash_sfx.play()
