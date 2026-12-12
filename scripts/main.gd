@@ -43,18 +43,24 @@ func _ready() -> void:
 	countdown_sfx.play()
 	
 	countdown_text.get_node("Ready?").visible = true
+	var tw := create_tween()
+	tw.tween_property(countdown_text.get_node("Ready?"), "modulate:a", 0, 0.5)
 	
 	wait_timer.start()
 	await wait_timer.timeout
 	
 	countdown_text.get_node("Ready?").visible = false
 	countdown_text.get_node("Set!?").visible = true
+	tw = create_tween()
+	tw.tween_property(countdown_text.get_node("Set!?"), "modulate:a", 0, 0.5)
 	
 	wait_timer.start()
 	await wait_timer.timeout
 	
 	countdown_text.get_node("Set!?").visible = false
 	countdown_text.get_node("Go!").visible = true
+	tw = create_tween()
+	tw.tween_property(countdown_text.get_node("Go!"), "modulate:a", 0, 0.5)
 	
 	started = true
 	music.play()

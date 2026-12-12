@@ -123,12 +123,12 @@ visible = false
 
 [node name="CountdownText" parent="." unique_id=960123545 instance=ExtResource("9_lkswk")]
 
-[node name="IngameHUD" parent="." unique_id=1044773958 instance=ExtResource("6_j7lav")]
-visible = false
-
 [node name="Menus" type="CanvasLayer" parent="." unique_id=1816561437]
 
 [node name="Pause" parent="Menus" unique_id=838193398 instance=ExtResource("8_valbs")]
+visible = false
+
+[node name="IngameHUD" parent="." unique_id=1044773958 instance=ExtResource("6_j7lav")]
 visible = false
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=2045932788]
