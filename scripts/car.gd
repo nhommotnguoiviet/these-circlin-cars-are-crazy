@@ -1,5 +1,14 @@
 extends PathFollow2D
 
+const PLAYER_CAR = preload("uid://di6bi6wrtja6f")
+var cars := [
+	preload("res://assets/sprites/car-1.png"),
+	preload("res://assets/sprites/car-2.png"),
+	preload("res://assets/sprites/car-3.png"),
+	preload("res://assets/sprites/car-4.png"),
+	preload("res://assets/sprites/car-5.png"),
+]
+
 @export_enum("Player", "Normal") var CarType: int
 
 signal collided(car_a: Node, car_b: Node)
@@ -61,6 +70,9 @@ func _process(delta: float) -> void:
 
 func set_car_type(data: Array) -> void:
 	CarType = data[0]
-	sprite.texture = load(data[1])
-	if data.size() > 2:
-		progress_ratio = data[2]
+	if data[0] == 0:
+		sprite.texture = PLAYER_CAR
+	else:
+		sprite.texture = cars.pick_random()
+	if data.size() > 1:
+		progress_ratio = data[1]

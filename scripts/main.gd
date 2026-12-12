@@ -31,7 +31,7 @@ var car_debounce := false
 var crashed := false
 var timer: float = duration
 
-var current_stage = 0
+var current_stage = 3
 
 func _ready() -> void:
 	ingame_hud.visible = true
@@ -76,6 +76,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not started:
 		return
 	if event.is_action_pressed("press"):
+		if current_stage >= stages.size():
+			return
 		if not car_debounce and not crashed:
 			car_debounce = true
 			
@@ -193,16 +195,18 @@ func _next_stage() -> void:
 func _finish_game() -> void:
 	if finished:
 		return
+		
+	var clone := FINISH_SCREEN.instantiate()
 	
 	finished = true
 	music.stop()
-	alarm_sfx.play()
-	
-	await  alarm_sfx.finished
+	if timer <= 0:
+		alarm_sfx.play()
+		await  alarm_sfx.finished
+	else:
+		add_child(clone)
 	
 	Transition.transition_with_lambda(func():
-		var clone := FINISH_SCREEN.instantiate()
-		add_child(clone)
 		clone.visible = true
 	, 1)
 
