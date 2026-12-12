@@ -5,6 +5,8 @@ const STRAIGHT_PATH = preload("uid://dq620fk21idvb")
 const CAR = preload("uid://nb05l280wwia")
 const TILT_SMOOTHING := 5.0
 
+const FINISH_SCREEN = preload("uid://pyrfej13ws8k")
+
 @export var duration: float = 71.0
 
 @onready var camera: Camera2D = $Camera
@@ -96,9 +98,6 @@ func _unhandled_input(event: InputEvent) -> void:
 			_reposition_queued_cars()
 			
 			car_debounce = false
-			
-	if event.is_action_pressed("escape"):
-		"open pause screen"
 
 func _process(delta: float) -> void:
 	if not started:
@@ -192,12 +191,20 @@ func _next_stage() -> void:
 		)
 
 func _finish_game() -> void:
-	if not finished:
-		finished = true
-		music.stop()
-		alarm_sfx.play()
+	if finished:
+		return
+	
+	finished = true
+	music.stop()
+	alarm_sfx.play()
 	
 	await  alarm_sfx.finished
+	
+	Transition.transition_with_lambda(func():
+		var clone := FINISH_SCREEN.instantiate()
+		add_child(clone)
+		clone.visible = true
+	, 1)
 
 func format_time(time_in_seconds: float) -> String:
 	var minutes: int = int(time_in_seconds / 60.0)

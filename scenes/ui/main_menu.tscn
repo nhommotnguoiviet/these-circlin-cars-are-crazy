@@ -69,6 +69,7 @@ z_index = 1
 layout_mode = 1
 
 [node name="Title" type="Label" parent="." unique_id=442640018]
+custom_maximum_size = Vector2(378, 267)
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5

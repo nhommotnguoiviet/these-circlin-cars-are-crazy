@@ -10,7 +10,7 @@ signal end_of_road()
 
 var active := true
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	for hit in area.get_overlapping_areas():
 		var hit_parent = hit.get_parent()
 		if scene_file_path != hit_parent.scene_file_path:
