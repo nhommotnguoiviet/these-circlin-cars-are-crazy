@@ -9,6 +9,8 @@ signal finished
 @onready var blip: AudioStreamPlayer = $Blip
 @onready var portrait_frame: Sprite2D = $PortraitFrame
 @onready var dialogue_background: Sprite2D = $DialogueBackground
+@onready var car_animation: AnimatedSprite2D = $CarAnimation
+@onready var job_sprite: Sprite2D = $JobSprite
 
 const COMMA_MULTIPLIER: float = 3.0
 const END_MULTIPLIER: float = 9.0
@@ -19,8 +21,13 @@ func _ready() -> void:
 	text_finished_delay.start()
 	await text_finished_delay.timeout
 	await start_dialogue("res://assets/sprites/lil-guy.png", "Lil' Guy", "I heard that there was a spot for the best cab driver in town...")
-	await start_dialogue("res://assets/sprites/lil-guy.png", "Lil' Guy", "Maybe, maybe I can compete?")
-	await start_dialogue("res://assets/sprites/lil-guy.png", "Lil' Guy", "Let's have a go, and get that fking job!")
+	car_animation.visible = false
+	job_sprite.visible = true
+	await start_dialogue("res://assets/images/scaled-down-job-application.png", "Job", "Only the best, not rookies like you.")
+	await start_dialogue("res://assets/images/scaled-down-job-application.png", "Job", "If you can get through this CRAZY route, I'll consider it.")
+	car_animation.visible = true
+	job_sprite.visible = false
+	await start_dialogue("res://assets/sprites/lil-guy.png", "Lil' Guy", "Don't regret it! Watch me!")
 	finished.emit()
 
 func start_dialogue(image_path: String, name_text: String, body_text: String):

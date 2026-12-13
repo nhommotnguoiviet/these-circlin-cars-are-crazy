@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bvrb1svps48xe" path="res://scripts/dialogue.gd" id="1_0hdn5"]
 [ext_resource type="Texture2D" uid="uid://qg5alre2q0to" path="res://assets/images/dialogue-frame.png" id="2_lm6d5"]
 [ext_resource type="Texture2D" uid="uid://8mpbtpr46hek" path="res://assets/images/portrait-frame.png" id="3_uv07d"]
+[ext_resource type="Texture2D" uid="uid://g07a8hvd36g0" path="res://assets/images/job-application.png" id="4_k1ltj"]
 [ext_resource type="FontFile" uid="uid://c62mihjxjkdkd" path="res://assets/fonts/FridayNightFunkin-Regular.ttf" id="5_lm6d5"]
 [ext_resource type="PackedScene" uid="uid://barfah2swji66" path="res://scenes/ui/bg_parallax.tscn" id="6_uv07d"]
 [ext_resource type="Texture2D" uid="uid://i3o1vudb384s" path="res://assets/images/car.png" id="7_grwwu"]
@@ -43,6 +44,45 @@ animations = [{
 "name": &"default",
 "speed": 5.0
 }]
+
+[sub_resource type="Animation" id="Animation_k1ltj"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_srrjg"]
+resource_name = "new_animation"
+length = 1.5999999999999999
+loop_mode = 1
+step = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.20000002, 0.40000004, 0.6, 0.8000001, 1, 1.2, 1.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.08726646, 0.0, -0.08726646, 0.0, 0.08726646, 0.0, -0.08726646]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_j12tw"]
+_data = {
+&"RESET": SubResource("Animation_k1ltj"),
+&"new_animation": SubResource("Animation_srrjg")
+}
 
 [node name="Dialogue" type="Control" unique_id=1356397818]
 z_index = 2
@@ -120,11 +160,19 @@ one_shot = true
 
 [node name="BGParallax" parent="." unique_id=1622822414 instance=ExtResource("6_uv07d")]
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=245442963]
+[node name="CarAnimation" type="AnimatedSprite2D" parent="." unique_id=245442963]
 position = Vector2(620, 213)
 sprite_frames = SubResource("SpriteFrames_i5ano")
 autoplay = "default"
-frame_progress = 0.1436619
+
+[node name="JobSprite" type="Sprite2D" parent="." unique_id=701857869]
+visible = false
+position = Vector2(620, 213)
+texture = ExtResource("4_k1ltj")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="JobSprite" unique_id=1502864646]
+libraries/ = SubResource("AnimationLibrary_j12tw")
+autoplay = &"new_animation"
 
 [node name="Blip" type="AudioStreamPlayer" parent="." unique_id=1265167971]
 stream = ExtResource("8_k1ltj")
