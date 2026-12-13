@@ -40,12 +40,15 @@ var current_stage = 0
 
 func _ready() -> void:
 	await dialogue.finished
-	dialogue.get_parent().queue_free()
-	ingame_hud.visible = true
-	bg_parallax.visible = true
+	Transition.transition_with_lambda(func():
+		dialogue.get_parent().queue_free()
+		ingame_hud.visible = true
+		bg_parallax.visible = true
+		_load_stage()
+	, 1)
 	
-	_load_stage()
-	
+	wait_timer.start()
+	await wait_timer.timeout
 	wait_timer.start()
 	await wait_timer.timeout
 	
