@@ -7,6 +7,7 @@
 [ext_resource type="FontFile" uid="uid://c62mihjxjkdkd" path="res://assets/fonts/FridayNightFunkin-Regular.ttf" id="5_lm6d5"]
 [ext_resource type="PackedScene" uid="uid://barfah2swji66" path="res://scenes/ui/bg_parallax.tscn" id="6_uv07d"]
 [ext_resource type="Texture2D" uid="uid://i3o1vudb384s" path="res://assets/images/car.png" id="7_grwwu"]
+[ext_resource type="AudioStream" uid="uid://cb1gl0rrhi4jn" path="res://assets/sounds/sfx/blip.wav" id="8_k1ltj"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_k1ltj"]
 atlas = ExtResource("7_grwwu")
@@ -125,4 +126,7 @@ one_shot = true
 position = Vector2(620, 213)
 sprite_frames = SubResource("SpriteFrames_i5ano")
 autoplay = "default"
-frame_progress = 0.006782353
+frame_progress = 0.57142437
+
+[node name="Blip" type="AudioStreamPlayer" parent="." unique_id=1265167971]
+stream = ExtResource("8_k1ltj")

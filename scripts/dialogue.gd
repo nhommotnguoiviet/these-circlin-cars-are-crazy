@@ -6,6 +6,7 @@ signal finished
 @onready var text_finished_delay: Timer = $TextFinishedDelay
 @onready var image: Sprite2D = $PortraitFrame/Image
 @onready var name_label: Label = $Name
+@onready var blip: AudioStreamPlayer = $Blip
 
 const COMMA_MULTIPLIER: float = 3.0
 const END_MULTIPLIER: float = 9.0
@@ -31,6 +32,7 @@ func _display_text(text: String, label: Label) -> void:
 
 	for i in total:
 		label.visible_characters = i + 1
+		blip.play()
 
 		var delay: float = base_delay
 		match text[i]:
