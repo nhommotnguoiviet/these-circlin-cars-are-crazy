@@ -135,6 +135,7 @@ visible = false
 [node name="DialogueLayer" type="CanvasLayer" parent="." unique_id=936546462]
 
 [node name="Dialogue" parent="DialogueLayer" unique_id=1356397818 instance=ExtResource("15_ckq83")]
+visible = false
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=2045932788]
 stream = ExtResource("8_5v64u")

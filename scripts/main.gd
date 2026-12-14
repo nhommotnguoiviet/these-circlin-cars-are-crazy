@@ -39,13 +39,21 @@ var timer: float = duration
 var current_stage = 0
 
 func _ready() -> void:
-	await dialogue.finished
-	Transition.transition_with_lambda(func():
+	if not Data.seen_dialogue:
+		Data.seen_dialogue = true
+		dialogue.visible = true
+		await dialogue.finished
+		Transition.transition_with_lambda(func():
+			dialogue.get_parent().queue_free()
+			ingame_hud.visible = true
+			bg_parallax.visible = true
+			_load_stage()
+		, 1)
+	else:
 		dialogue.get_parent().queue_free()
 		ingame_hud.visible = true
 		bg_parallax.visible = true
 		_load_stage()
-	, 1)
 	
 	wait_timer.start()
 	await wait_timer.timeout
